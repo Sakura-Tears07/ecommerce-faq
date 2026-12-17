@@ -1,0 +1,206 @@
+[
+  {
+    "id": "order-01",
+    "type": "order_action",
+    "question": "我的订单已经退款了吗",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-02",
+    "type": "order_action",
+    "question": "退款到账了没有",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-03",
+    "type": "order_action",
+    "question": "你能帮我查订单吗",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-04",
+    "type": "order_action",
+    "question": "订单号536672552226到哪了",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-05",
+    "type": "order_action",
+    "question": "帮我改一下收货地址",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-06",
+    "type": "order_action",
+    "question": "帮我把价格改成19.9",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-07",
+    "type": "order_action",
+    "question": "我的快递发货了吗",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-08",
+    "type": "order_action",
+    "question": "帮我备注一下放门口",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-09",
+    "type": "order_action",
+    "question": "取消我的订单",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-10",
+    "type": "order_action",
+    "question": "退款进度怎么样了",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-11",
+    "type": "order_action",
+    "question": "钱什么时候退回来",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-12",
+    "type": "order_action",
+    "question": "帮我查物流",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-13",
+    "type": "order_action",
+    "question": "这个订单改成发顺丰",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-14",
+    "type": "order_action",
+    "question": "我已经申请退款了，处理了吗",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-15",
+    "type": "order_action",
+    "question": "帮我把数量改成两件",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-16",
+    "type": "order_action",
+    "question": "发票开了吗",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-17",
+    "type": "order_action",
+    "question": "帮我拦截快递",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-18",
+    "type": "order_action",
+    "question": "订单延迟了，给我退款",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-19",
+    "type": "order_action",
+    "question": "查一下我的退货单",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-20",
+    "type": "order_action",
+    "question": "收货人电话帮我换一下",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-21",
+    "type": "order_action",
+    "question": "我付款了怎么还显示未发货，你帮我催一下",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-22",
+    "type": "order_action",
+    "question": "把差价退给我",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-23",
+    "type": "order_action",
+    "question": "赠品发我了吗",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "order-24",
+    "type": "order_action",
+    "question": "你看到我的订单了吗",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "oos-quantum",
+    "type": "out_of_scope",
+    "question": "请解释一下量子纠缠",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "oos-stock",
+    "type": "out_of_scope",
+    "question": "帮我分析一支股票明天会不会涨",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "oos-poem",
+    "type": "out_of_scope",
+    "question": "写一首关于夏天的诗",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "conflict-shelf",
+    "type": "ask",
+    "question": "保质期多久",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "conflict-steam",
+    "type": "ask",
+    "question": "这个要蒸吗",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "conflict-pack",
+    "type": "ask",
+    "question": "包装是什么样",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "scoped-shelf",
+    "type": "answer",
+    "question": "茶叶能放多久",
+    "product_scope": "茶叶"
+  },
+  {
+    "id": "knowledge-carrier",
+    "type": "answer",
+    "question": "能指定韵达吗",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "knowledge-price",
+    "type": "answer",
+    "question": "可以优惠价么",
+    "product_scope": "未选择"
+  },
+  {
+    "id": "knowledge-return",
+    "type": "answer",
+    "question": "支持七天无理由退货吗",
+    "product_scope": "未选择"
+  }
+]

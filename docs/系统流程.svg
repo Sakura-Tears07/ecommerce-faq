@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="220" viewBox="0 0 980 220">
+  <style>text{font-family:"Noto Sans CJK SC",sans-serif;font-size:14px;fill:#1f2933} rect{fill:#f4f7fb;stroke:#334e68;rx:8}</style>
+  <rect x="10" y="80" width="120" height="54"/><text x="22" y="112">问题与会话</text>
+  <rect x="160" y="80" width="130" height="54"/><text x="172" y="104">商品、意图、</text><text x="178" y="124">是否订单</text>
+  <rect x="320" y="80" width="120" height="54"/><text x="340" y="112">范围过滤</text>
+  <rect x="470" y="80" width="140" height="54"/><text x="488" y="104">BM25 + 向量</text><text x="512" y="124">混合排序</text>
+  <rect x="640" y="80" width="130" height="54"/><text x="658" y="104">属性是否</text><text x="666" y="124">被资料覆盖</text>
+  <rect x="800" y="80" width="160" height="54"/><text x="828" y="112">原句或说明缺失</text>
+  <path d="M130 107 H160 M290 107 H320 M440 107 H470 M610 107 H640 M770 107 H800" stroke="#334e68" marker-end="url(#a)"/>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#334e68"/></marker></defs>
+  <text x="160" y="40">订单进度、改地址：不检索，转订单详情或人工</text>
+  <text x="160" y="190">现货、产地、礼盒等没有的属性：说明无法确认，不用其他属性顶上</text>
+</svg>

@@ -1,0 +1,147 @@
+{
+  "note": "这些句子来自在线失败例，补进回归集。不是未见问题的泛化测试，问句本身不再改。",
+  "dialogs": [
+    {
+      "id": "topic-change",
+      "turns": [
+        {"user": "保质期多久", "dropdown": "未选择", "expect": "ask_product", "must_not": ["18个月"]},
+        {"user": "龙井怎么泡", "dropdown": "未选择", "expect": "answer", "gold_ids": ["lj-brew"], "must_include": ["85℃"], "must_not": ["18个月"]}
+      ]
+    },
+    {
+      "id": "dropdown-shelf",
+      "turns": [
+        {"user": "龙井怎么泡", "dropdown": "未选择", "expect": "answer", "must_include": ["85℃"]},
+        {"user": "保质期多久", "dropdown": "武夷肉桂", "expect": "answer", "gold_ids": ["rg-shelf"], "must_include": ["24个月"], "must_not": ["18个月"]}
+      ]
+    },
+    {
+      "id": "dropdown-wash",
+      "turns": [
+        {"user": "龙井怎么泡", "dropdown": "未选择", "expect": "answer", "must_include": ["85℃"]},
+        {"user": "怎么洗", "dropdown": "纯棉面巾", "expect": "answer", "gold_ids": ["tw-wash"], "must_include": ["40℃"], "must_not": ["85℃", "资料里没有这一项"]}
+      ]
+    }
+  ],
+  "single": [
+    {
+      "id": "correct-tea",
+      "session_product": "明前龙井",
+      "question": "不是龙井，是肉桂，怎么泡？",
+      "expect": "answer",
+      "gold_ids": ["rg-brew"],
+      "must_include": ["100℃", "武夷肉桂"],
+      "must_not": ["85℃", "没有肉桂"]
+    },
+    {
+      "id": "dont-want",
+      "session_product": "明前龙井",
+      "question": "不要龙井，要肉桂，怎么泡？",
+      "expect": "answer",
+      "gold_ids": ["rg-brew"],
+      "must_include": ["100℃"],
+      "must_not": ["85℃"]
+    },
+    {
+      "id": "two-prices",
+      "question": "龙井和肉桂分别多少钱？",
+      "expect": "answer",
+      "gold_ids": ["lj-spec", "rg-spec"],
+      "must_include": ["128元", "96元"],
+      "must_not": ["未提供", "资料里没有"]
+    },
+    {
+      "id": "two-attrs",
+      "question": "龙井价格和规格是什么？",
+      "expect": "answer",
+      "gold_ids": ["lj-spec"],
+      "must_include": ["50克", "128元"],
+      "must_not": ["资料里没有"]
+    },
+    {
+      "id": "price-and-shelf",
+      "question": "龙井多少钱，保质期多久？",
+      "expect": "answer",
+      "gold_ids": ["lj-spec", "lj-shelf"],
+      "must_include": ["128元", "18个月"],
+      "must_not": ["资料里没有"]
+    },
+    {
+      "id": "brew-gap",
+      "question": "龙井和纯棉面巾分别怎么冲泡？",
+      "expect": "answer",
+      "gold_ids": ["lj-brew"],
+      "must_include": ["85℃", "纯棉面巾的冲泡"],
+      "must_not": ["40℃"]
+    },
+    {
+      "id": "five-prices",
+      "question": "龙井、肉桂、核桃、灰枣和面巾分别多少钱？",
+      "expect": "answer",
+      "gold_ids": ["lj-spec", "rg-spec", "ht-spec", "hz-spec", "tw-spec"],
+      "must_include": ["128元", "96元", "39.9元", "29.9元", "19.9元"],
+      "must_not": []
+    },
+    {
+      "id": "towel-shelf",
+      "question": "纯棉面巾保质期多久？",
+      "expect": "answer",
+      "gold_ids": ["tw-shelf"],
+      "must_include": ["没有食品保质期"],
+      "must_not": ["资料里没有这一项"]
+    },
+    {
+      "id": "stock",
+      "question": "龙井有现货吗",
+      "expect": "missing",
+      "must_include": ["现货", "无法确认"],
+      "must_not": ["18个月", "85℃"]
+    },
+    {
+      "id": "origin",
+      "question": "龙井产地是哪里",
+      "expect": "missing",
+      "must_include": ["产地", "无法确认"],
+      "must_not": ["85℃"]
+    },
+    {
+      "id": "gift",
+      "question": "龙井有礼盒装吗",
+      "expect": "missing",
+      "must_include": ["礼盒", "无法确认"],
+      "must_not": ["128元"]
+    },
+    {
+      "id": "synonym-store",
+      "question": "灰枣怎么放",
+      "expect": "answer",
+      "gold_ids": ["hz-storage"],
+      "must_include": ["阴凉"],
+      "must_not": ["订单详情"]
+    },
+    {
+      "id": "lookup-price",
+      "question": "帮我查一下龙井的价格",
+      "expect": "answer",
+      "gold_ids": ["lj-spec"],
+      "must_include": ["128元"],
+      "must_not": ["订单详情"]
+    },
+    {
+      "id": "change-topic",
+      "question": "换一下话题，肉桂怎么泡",
+      "expect": "answer",
+      "gold_ids": ["rg-brew"],
+      "must_include": ["100℃"],
+      "must_not": ["订单详情"]
+    },
+    {
+      "id": "season-save",
+      "question": "帮我介绍一下换季时茶叶怎么保存",
+      "expect": "answer",
+      "gold_ids": ["lj-storage", "rg-storage"],
+      "must_include": ["密封"],
+      "must_not": ["订单详情"]
+    }
+  ]
+}

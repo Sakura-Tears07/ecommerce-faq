@@ -1,0 +1,148 @@
+{
+  "task": "模拟小店。证据命中率不是回答正确率。自然问法在 data/eval/natural_v1.json，定稿后不改句子。",
+  "alpha": {
+    "alpha": 0.6,
+    "dev_hit@1": 1.0,
+    "gap_to_second": 0.0,
+    "table": [
+      {
+        "hit@1": 0.875,
+        "hit@5": 1.0,
+        "mrr": 0.9375,
+        "n": 8,
+        "alpha": 0.0
+      },
+      {
+        "hit@1": 0.875,
+        "hit@5": 1.0,
+        "mrr": 0.9375,
+        "n": 8,
+        "alpha": 0.2
+      },
+      {
+        "hit@1": 0.875,
+        "hit@5": 1.0,
+        "mrr": 0.9375,
+        "n": 8,
+        "alpha": 0.4
+      },
+      {
+        "hit@1": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "n": 8,
+        "alpha": 0.6
+      },
+      {
+        "hit@1": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "n": 8,
+        "alpha": 0.8
+      },
+      {
+        "hit@1": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "n": 8,
+        "alpha": 1.0
+      }
+    ],
+    "note": "在这份验证提问上，问题侧索引的 Hit@1 最高是 0.6（1.0）。与次高相差 0.0000。这不是普遍最优参数。"
+  },
+  "gate": {
+    "overlap_min": 0.55,
+    "cosine_min": 0.42,
+    "overlap_floor": 0.0,
+    "negative_max_cosine": 0.3431,
+    "dev_positive_pass": 1.0,
+    "dev_negative_block": 1.0,
+    "note": "门槛来自这份验证问题：范围外问法的最高原始余弦加上 0.08。它不是排序分，也不能写成通用置信度。"
+  },
+  "retrieval": {
+    "dev_question_index": {
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "n": 8
+    },
+    "test_question_index": {
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "n": 9
+    }
+  },
+  "rule_check_failures": [],
+  "behavior_violations": [],
+  "natural": {
+    "n_test_records": 19,
+    "checklist_pass_rate": 1.0,
+    "evidence_hit_rate_on_turns_with_gold": 1.0,
+    "evidence_hit_denominator": 12,
+    "single_turn_with_gold_n": 9,
+    "note": "清单通过率覆盖全部测试记录，包括多轮和切换。证据命中率的分母是其中带标准证据且期望回答的轮次，不是全部 19 条里的一个子集被改名后的正确率。这批问法已经参与过修复，是回归集，不是未见问题的泛化结果。"
+  },
+  "natural_failures": [],
+  "regression_found": {
+    "n": 18,
+    "failures": [],
+    "note": "发现后再加入的回归例，不计入未见问题的泛化分数。"
+  },
+  "module_comparison": {
+    "retrieval": {
+      "bm25": {
+        "hit@1": 0.8824,
+        "hit@5": 1.0,
+        "mrr": 0.9412,
+        "n": 17
+      },
+      "dense": {
+        "hit@1": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "n": 17
+      },
+      "hybrid": {
+        "hit@1": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "n": 17
+      }
+    },
+    "answer": {
+      "n": 17,
+      "direct_phrase_rate": 1.0,
+      "constrained_phrase_rate": 0.7647,
+      "free_phrase_rate": 0.1176,
+      "constrained_extra_line_total": 125,
+      "mean_direct_seconds": 0.098
+    },
+    "note": "同一批带标准证据的回归问法。混合检索没有高于纯向量。带资料生成没有经过规则回退，extra_lines 把同义改写也算进去，不能称为幻觉条数。逐条原文在 results/module_comparison.jsonl。线上回答直接输出资料原句。"
+  },
+  "controlled_compare": {
+    "n": 17,
+    "max_tokens": 512,
+    "grounded_truncation_rate": 0.0,
+    "free_truncation_rate": 0.0,
+    "grounded_phrase_rate": 0.7647,
+    "free_phrase_rate": 0.1765,
+    "direct_phrase_rate": 1.0,
+    "mean_grounded_seconds": 0.486,
+    "mean_free_seconds": 0.605,
+    "human_review": "results/human_review_controlled.json",
+    "path": "/home/lihaoran/school/Deeplearning/BIG/ecommerce-faq/results/module_comparison_controlled.jsonl",
+    "earlier_prompt_record": "results/module_comparison_controlled_returncue.jsonl",
+    "note": "受控复跑不覆盖 module_comparison.jsonl。两条提示都要求一两句话、不够就说无法确认。带资料的提示不再要求保留退换说法。短语覆盖率不是语义正确率。带资料生成人工查看：答到问题 17/17，条件完整 14/17，无依据新增 0/17。"
+  },
+  "auxiliary_char_f1_trap": {
+    "left": "支持七天无理由退货",
+    "right": "不支持七天无理由退货",
+    "char_f1": 0.9474,
+    "rouge_l": 0.9474,
+    "note": "语义相反，字面重合仍然很高。Char-F1 和 ROUGE-L 只作辅助，不作主指标。"
+  },
+  "not_comparable_to_previous": "上一版 102 条改写问法的 Hit@1 不能和这批自然问法画成提升曲线。",
+  "seed": 42,
+  "filename_note": "文件名 metrics_v4.json 早于 v5/v6。以本文件里的 answer 版本说明和 results/run_stamp.json 的源码哈希为准，不要只看文件名。"
+}

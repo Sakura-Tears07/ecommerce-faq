@@ -1,107 +1,74 @@
 # 简易购物自动问答（电商客服 FAQ）
 
-初版演示：顾客提问后，先从历史客服问答里检索，再由 **Qwen3-14B（四卡张量并行）** 组织成回答。
+模拟小店「山里杂货」：商品规格、保存、冲泡和退货规则能直接回答；查订单、改地址仍然转人工。没有证据时追问或说明缺失，不用别的商品把答案补上。
 
-## 数据集是什么
+## 数据
 
-用的是魔搭公开数据集，**不是淘宝官方语料**。
+原始语料仍是魔搭 [电商客服_单轮对话](https://www.modelscope.cn/datasets/modelscope_mp_677764216/E_commerce_Customer_Service)，不是淘宝官方 ECD。闲聊只做清洗实验，不直接当商品事实。
 
-| 项 | 内容 |
-| --- | --- |
-| 名称 | 电商客服_单轮对话 |
-| ID | `modelscope_mp_677764216/E_commerce_Customer_Service` |
-| 地址 | https://www.modelscope.cn/datasets/modelscope_mp_677764216/E_commerce_Customer_Service |
-| 许可 | Apache License 2.0 |
-| 划分 | `train_clean_v2_small.jsonl` 226600 条，`dev_clean_v2.jsonl` 16205 条，`test_clean_v2.jsonl` 3320 条 |
-| 字段 | `messages`：统一的 system 提示 + 一条顾客问题 + 一条客服回答 |
+页面使用 `data/curated/shop.json`，5 个商品加店铺规则，来源字段写明是**为演示编写的模拟资料**。保质期和价格因此可以查，但不能说成从某一条闲聊里核对过。
 
-语料是中文电商售前/售后口语，常见内容是发货、快递、议价、退换。训练集里出现「淘宝」699 次（约 0.3%）、「天猫」193 次，数据卡片没有写明来自淘宝。
+清洗已放宽：「怎么保存」「密封避光」「纯棉材质」「可以机洗」算有信息。验证集和测试集的近重复组交集为 0。「19.9」和「199」不会并组。
 
-淘宝官方公开语料是 Zhang 等人 COLING 2018 的 E-commerce Dialogue Corpus（ECD），全集在 Google Drive。这份初版没有用 ECD。
+## 回答规则
 
-预处理：
+页面和评测都走 `answer_turn`。
 
-- 丢掉 system 提示，只留问题和回答。
-- 去掉过短、纯寒暄（如「你好」「好的呢」）、问句和答句完全相同的样本。
-- 问句完全相同只保留最长回答。
-- 训练集删掉与验证集、测试集问句完全相同的条目，避免检索时直接命中原句。
-- 过滤后训练集约 6.0 万条，按类别抽样 **50000** 条做知识库（种子 42）。验证集 9472 条，测试集 2135 条。
-- 类别按关键词归到：物流发货、价格优惠、退换售后、尺码规格、库存订单、其他。很多对话缺少上文，所以「其他」最多。
+- 「帮我介绍」「天气热，茶叶怎么保存」是咨询，不是订单，也不是超范围。「我的订单已经退款了吗」「这个订单改成发顺丰」才转人工。
+- 下拉框停在「未选择」不会清掉已经记住的商品。另有「清空会话」。话里明确出现另一种商品时会改过去。
+- 先按商品范围筛选，再排序。范围内没有这项资料就说明缺失，不会退回其他商品。
+- 期限、金额、能不能退，优先用资料原句。规则校验会拦住「拆封后也可以」这种否定翻转，以及「18个月」被说成「18天」。这只是规则，不是已经保证语义一致。
 
-## 模型
+线上回答使用资料原句。Qwen3-14B 只在生成对照里调用，四卡张量并行。检索编码器是 `/data/model/Qwen3-Embedding-0.6B`。建索引不是训练。资料里没有的属性（现货、产地、礼盒）会说明无法确认，不用别的属性来答。「灰枣怎么放」仍按保存回答。「帮我查一下龙井的价格」是商品咨询，「换一下话题」不是订单操作。
 
-```text
-顾客问题
-  ├─ Qwen3-Embedding-0.6B（查询向量，CPU）
-  ├─ 字 / 二字 BM25
-  └─ 混合分数 = 0.8 * 向量 + 0.2 * BM25
-        │
-        ▼
-   Top-k 历史问答
-        │
-        ▼
-   Qwen3-14B（sglang，4 卡张量并行，关闭思考模式）
-        │
-        ▼
-   给顾客的短回答
-```
+索引清单分开记录编码哈希和业务字段哈希，并核对模型路径和任务说明。只改商品范围或条件也会要求重建。
 
-- 生成模型：`/data/model/Qwen3-14B`，bfloat16，张量并行 4，上下文 4096。
-- 检索模型：`/data/model/Qwen3-Embedding-0.6B`，左侧 padding，末 token 池化后 L2 归一化。查询侧加英文任务说明，文档侧不加。
-- 混合权重在验证集 1000 条上按 Char-F1@1 网格搜索，选中 **0.8**。
-- 四张 RTX 5090 上，FlashInfer 认不出 sm_120，所以注意力用 Triton，采样用 PyTorch，并关掉 CUDA Graph。JIT 需要 CUDA 13.3 的 nvcc（环境内 `nvidia/cu13`），系统自带的 CUDA 12.0 nvcc 不支持 `compute_120f`。
+## 两条运行路径
 
-生成时要求模型只根据检索到的历史问答回答，不编造价格、库存和发货承诺。
+已跑通的环境：conda `sglang_pc` 提供 torch 2.11.0+cu130、transformers 5.12.1、sglang 0.5.16。项目 `.venv` 继承这个环境，另装 gradio 6.33.1、scipy 1.17.1、matplotlib 3.11.2、numpy 2.3.5。`requirements.txt` 只锁定这四项，不再重复安装 torch。
 
-## 怎么跑
-
-环境复用本机 `sglang_pc`（已有 PyTorch 和 Transformers），项目虚拟环境只补了 Gradio、Matplotlib、SciPy：
+最小演示不需要 14B，也不需要公开对话语料。编码在 CPU 上完成。
 
 ```bash
-cd school/Deeplearning/BIG/ecommerce-faq
-bash scripts/download_data.sh          # 原始数据已在 data/raw 时可跳过
-.venv/bin/python src/prepare_data.py
-.venv/bin/python src/build_index.py    # 用一张卡编码，约 1 分钟
-.venv/bin/python src/evaluate.py --stage retrieval
-bash scripts/serve_qwen3_14b.sh        # 四卡常驻，端口 30000
-.venv/bin/python src/evaluate.py --stage generate --gen-samples 40
-.venv/bin/python app.py                # http://127.0.0.1:7860
+cd /home/lihaoran/school/Deeplearning/BIG/ecommerce-faq
+.venv/bin/python src/build_shop.py
+FAQ_EMB_DEVICE=cpu .venv/bin/python src/build_curated_index.py
+FAQ_EMB_DEVICE=cpu .venv/bin/python app.py
 ```
 
-演示页要等 30000 端口上的模型起来。检索索引在 `data/index/`，不进 git。
+页面是 http://127.0.0.1:7860 。每一轮只做检索和原句回答，不探测 14B 是否在线。
 
-## 实验结果
+完整实验才需要公开语料和 14B：
 
-硬件：4 × NVIDIA RTX 5090（每卡 32GB）。服务起来后四卡各占用约 27GB（含 KV cache 预留）。
+```bash
+bash scripts/download_data.sh
+.venv/bin/python src/prepare_data.py
+bash scripts/serve_qwen3_14b.sh
+FAQ_EMB_DEVICE=cpu .venv/bin/python src/evaluate_v2.py
+.venv/bin/python src/plot_final.py
+```
 
-测试集 2135 条。10 选 1 是「正确回答 + 9 条随机回答」：
+`evaluate_v2.py` 会重写 `module_comparison.jsonl` 和受控记录。已经生成的对照不要随便覆盖。
 
-| 方法 | 10 选 1 Recall@1 | 10 选 1 MRR | 全库答案 Recall@1 | 知识库 Char-F1@1 |
-| --- | ---: | ---: | ---: | ---: |
-| BM25 | 0.424 | 0.593 | 0.046 | 0.180 |
-| 向量检索 | 0.469 | 0.618 | 0.052 | 0.176 |
-| 混合（α=0.8） | **0.488** | **0.634** | **0.059** | **0.186** |
+## 实验
 
-全库 2135 选 1 很低，因为回答都很短，而且很多问句离开上文就指代不清。10 选 1 里混合检索稳定高于 BM25 和纯向量。
+三套对象分开看：公开对话只用于清洗和早期检索；21 条模拟资料是当前事实；8 条验证问法、19 条原有回归记录、后来加入的 18 条回归例用于调参和验收。这些问法已经参与过修改，满分不是未见问题的泛化。
 
-生成对比抽了 40 条测试问句，和标准回答算字级重合。重合分偏低，改写得更通顺时分数不一定更高：
+| 分母 | 本次断言 |
+| --- | --- |
+| 原有回归记录 19 条 | 清单检查通过 |
+| 其中带标准证据且期望回答的轮次 12 条 | 证据命中 12/12 |
+| 单轮且有标准证据 9 条 | Hit@1 为 1.00 |
+| 后来加入的回归例 18 条 | 断言失败为空 |
 
-| 方法 | Char-F1 | ROUGE-L |
-| --- | ---: | ---: |
-| 不检索，Qwen3-14B 直接答 | 0.113 | 0.092 |
-| 直接返回检索 Top1 | 0.162 | 0.140 |
-| 检索后由 Qwen3-14B 生成 | 0.161 | 0.132 |
+同一批 17 条回归问法：BM25 / 纯向量 / 混合的 Hit@1 是 0.8824 / 1.00 / 1.00，MRR 是 0.9412 / 1.00 / 1.00。纯向量和混合打平。
 
-直接生成更容易编造快递和价格。检索把回答拉回历史说法。例如「取消重新加双袜子重新拍你说不用」：
+回答对照不要叫正确率。历史设定上限 160 token，带资料生成 11/17 条被截断，短语覆盖 1.00 / 0.76 / 0.12。受控复跑上限 512，截断率为 0，短语覆盖 1.00 / 0.76 / 0.18。人工查看受控的带资料输出：17 条都答到问题，14 条条件完整，没有新增无依据断言。不给资料时模型不知道本店价格，这是预期。逐条记录在 `results/module_comparison.jsonl`、`results/module_comparison_controlled.jsonl` 和 `results/human_review_controlled.json`。图是 `results/retrieval_compare.png`、`results/answer_compare.png`、`results/regression_denominators.png`。
 
-- 标准回答：没有付款的情况下
-- 不检索：请提供订单号，我帮您核实
-- 检索后：不用取消订单，直接在原订单里加双袜子就可以了
+`results/metrics_v4.json` 这个文件名早于后面的修改，读的时候以其中的说明和 `results/run_stamp.json` 为准。
 
-图在 `results/candidate_ranking.png`、`results/kb_retrieval.png`、`results/closed_set_retrieval.png`、`results/generation.png`、`results/categories.png`。
+8 条验证问法上 α=0.6、0.8、1.0 的 Hit@1 都是 1.0，这个小集合分不出它们。「支持」和「不支持」七天无理由的 Char-F1 是 0.947，所以字面重合不作主指标。早期公开对话实验不和这次连成上升曲线。
 
-## 这版还没做的
+## 还没做
 
-- 没有微调 14B。下一步可以对回答风格做 LoRA，或把短对话整理成更干净的 FAQ。
-- 字面重合分不适合评价「改写后的客服口吻」，报告里需要配合人工例子。
-- 作业还要一段 10 秒到 2 分钟的本人操作视频。演示页起来后，对着页面提问并录屏即可。
+没有微调，也没有损失曲线。模拟商品只有 5 个。演示视频需要本人录，仓库里没有。报告在 `docs/大作业报告.md`，文件名还要改成「学号+姓名+选题题目」，学号没有写在仓库里。

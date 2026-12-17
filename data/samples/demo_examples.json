@@ -1,6 +1,6 @@
 [
   {
-    "question": "我去不早说发韵达能到我家那儿我就能拿到",
+    "question": "能指定韵达吗",
     "category": "物流发货"
   },
   {
@@ -8,27 +8,19 @@
     "category": "价格优惠"
   },
   {
-    "question": "那我退货算了事不过三你说对吧",
-    "category": "退换售后"
-  },
-  {
-    "question": "核桃不是有大小吗我要送人去买10斤人在吗",
+    "question": "保质期多久",
     "category": "尺码规格"
   },
   {
-    "question": "预售的和520当天买的哪个更划算",
-    "category": "库存订单"
+    "question": "我的订单已经退款了吗",
+    "category": "退换售后"
   },
   {
-    "question": "发的是特级吗",
+    "question": "请解释一下量子纠缠",
     "category": "其他"
   },
   {
-    "question": "那要怎样这也不行那也不行",
-    "category": "物流发货"
-  },
-  {
-    "question": "200个什么价拿200也可以",
-    "category": "价格优惠"
+    "question": "支持七天无理由退货吗",
+    "category": "退换售后"
   }
 ]

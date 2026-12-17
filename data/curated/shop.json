@@ -1,0 +1,452 @@
+[
+  {
+    "faq_id": "lj-spec",
+    "intent": "spec",
+    "product_id": "明前龙井",
+    "product_scope": "明前龙井",
+    "category": "茶叶",
+    "conditions": [
+      "只适用于明前龙井"
+    ],
+    "claim_key": "spec",
+    "claim_value": "50克128元",
+    "question": "明前龙井多大一罐、卖多少钱",
+    "answer": "明前龙井是50克一罐，标价128元。",
+    "must_keep": [
+      "50克",
+      "128元"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "lj-shelf",
+    "intent": "shelf",
+    "product_id": "明前龙井",
+    "product_scope": "明前龙井",
+    "category": "茶叶",
+    "conditions": [
+      "只适用于明前龙井"
+    ],
+    "claim_key": "shelf_life",
+    "claim_value": "18个月",
+    "question": "明前龙井保质期多久",
+    "answer": "明前龙井的保质期是18个月，从包装上的生产日期起算。",
+    "must_keep": [
+      "18个月",
+      "明前龙井"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "lj-storage",
+    "intent": "storage",
+    "product_id": "明前龙井",
+    "product_scope": "明前龙井",
+    "category": "茶叶",
+    "conditions": [
+      "只适用于明前龙井"
+    ],
+    "claim_key": "storage",
+    "claim_value": "密封避光",
+    "question": "明前龙井怎么保存",
+    "answer": "明前龙井要密封、避光，放在阴凉干燥处，不要放冰箱。",
+    "must_keep": [
+      "密封",
+      "不要放冰箱",
+      "明前龙井"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "lj-brew",
+    "intent": "brew",
+    "product_id": "明前龙井",
+    "product_scope": "明前龙井",
+    "category": "茶叶",
+    "conditions": [
+      "只适用于明前龙井"
+    ],
+    "claim_key": "brew",
+    "claim_value": "85℃",
+    "question": "明前龙井怎么泡",
+    "answer": "明前龙井用85℃的水，3克配150毫升，不用蒸。",
+    "must_keep": [
+      "85℃",
+      "不用蒸",
+      "明前龙井"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "rg-spec",
+    "intent": "spec",
+    "product_id": "武夷肉桂",
+    "product_scope": "武夷肉桂",
+    "category": "茶叶",
+    "conditions": [
+      "只适用于武夷肉桂"
+    ],
+    "claim_key": "spec",
+    "claim_value": "8克96元",
+    "question": "武夷肉桂什么规格、多少钱",
+    "answer": "武夷肉桂是8克一泡、一袋10泡，标价96元。",
+    "must_keep": [
+      "8克",
+      "96元"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "rg-shelf",
+    "intent": "shelf",
+    "product_id": "武夷肉桂",
+    "product_scope": "武夷肉桂",
+    "category": "茶叶",
+    "conditions": [
+      "只适用于武夷肉桂"
+    ],
+    "claim_key": "shelf_life",
+    "claim_value": "24个月",
+    "question": "武夷肉桂能放多久",
+    "answer": "武夷肉桂的保质期是24个月，从包装上的生产日期起算。",
+    "must_keep": [
+      "24个月",
+      "武夷肉桂"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "rg-storage",
+    "intent": "storage",
+    "product_id": "武夷肉桂",
+    "product_scope": "武夷肉桂",
+    "category": "茶叶",
+    "conditions": [
+      "只适用于武夷肉桂"
+    ],
+    "claim_key": "storage",
+    "claim_value": "密封防潮",
+    "question": "武夷肉桂怎么存放",
+    "answer": "武夷肉桂要密封防潮、避开阳光，不要放冰箱。",
+    "must_keep": [
+      "密封",
+      "不要放冰箱",
+      "武夷肉桂"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "rg-brew",
+    "intent": "brew",
+    "product_id": "武夷肉桂",
+    "product_scope": "武夷肉桂",
+    "category": "茶叶",
+    "conditions": [
+      "只适用于武夷肉桂"
+    ],
+    "claim_key": "brew",
+    "claim_value": "100℃",
+    "question": "武夷肉桂用什么水泡",
+    "answer": "武夷肉桂用100℃沸水，一泡8克，不用蒸。",
+    "must_keep": [
+      "100℃",
+      "不用蒸",
+      "武夷肉桂"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "ht-spec",
+    "intent": "spec",
+    "product_id": "纸皮核桃",
+    "product_scope": "纸皮核桃",
+    "category": "干货",
+    "conditions": [
+      "只适用于纸皮核桃"
+    ],
+    "claim_key": "spec",
+    "claim_value": "500克39.9元",
+    "question": "纸皮核桃一袋多少克、多少钱",
+    "answer": "纸皮核桃是500克一袋，标价39.9元。",
+    "must_keep": [
+      "500克",
+      "39.9元"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "ht-shelf",
+    "intent": "shelf",
+    "product_id": "纸皮核桃",
+    "product_scope": "纸皮核桃",
+    "category": "干货",
+    "conditions": [
+      "只适用于纸皮核桃"
+    ],
+    "claim_key": "shelf_life",
+    "claim_value": "12个月",
+    "question": "纸皮核桃保质期",
+    "answer": "纸皮核桃的保质期是12个月，从包装上的生产日期起算。",
+    "must_keep": [
+      "12个月",
+      "纸皮核桃"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "ht-storage",
+    "intent": "storage",
+    "product_id": "纸皮核桃",
+    "product_scope": "纸皮核桃",
+    "category": "干货",
+    "conditions": [
+      "只适用于纸皮核桃"
+    ],
+    "claim_key": "storage",
+    "claim_value": "阴凉密封",
+    "question": "纸皮核桃怎么保存",
+    "answer": "纸皮核桃要放在阴凉干燥处并密封，不要放冰箱，也不用蒸。",
+    "must_keep": [
+      "阴凉",
+      "不要放冰箱",
+      "纸皮核桃"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "hz-spec",
+    "intent": "spec",
+    "product_id": "新疆灰枣",
+    "product_scope": "新疆灰枣",
+    "category": "干货",
+    "conditions": [
+      "只适用于新疆灰枣"
+    ],
+    "claim_key": "spec",
+    "claim_value": "250克29.9元",
+    "question": "新疆灰枣怎么卖",
+    "answer": "新疆灰枣是250克一袋、两袋一份，标价29.9元。",
+    "must_keep": [
+      "250克",
+      "29.9元"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "hz-shelf",
+    "intent": "shelf",
+    "product_id": "新疆灰枣",
+    "product_scope": "新疆灰枣",
+    "category": "干货",
+    "conditions": [
+      "只适用于新疆灰枣"
+    ],
+    "claim_key": "shelf_life",
+    "claim_value": "12个月",
+    "question": "灰枣能放多久",
+    "answer": "新疆灰枣的保质期是12个月，从包装上的生产日期起算。",
+    "must_keep": [
+      "12个月",
+      "新疆灰枣"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "hz-storage",
+    "intent": "storage",
+    "product_id": "新疆灰枣",
+    "product_scope": "新疆灰枣",
+    "category": "干货",
+    "conditions": [
+      "只适用于新疆灰枣"
+    ],
+    "claim_key": "storage",
+    "claim_value": "阴凉密封",
+    "question": "灰枣怎么放",
+    "answer": "新疆灰枣要阴凉密封，不要受潮，不要放冰箱。",
+    "must_keep": [
+      "阴凉",
+      "不要放冰箱",
+      "新疆灰枣"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "tw-spec",
+    "intent": "spec",
+    "product_id": "纯棉面巾",
+    "product_scope": "纯棉面巾",
+    "category": "家居",
+    "conditions": [
+      "只适用于纯棉面巾"
+    ],
+    "claim_key": "spec",
+    "claim_value": "34厘米19.9元",
+    "question": "纯棉面巾多大、多少钱",
+    "answer": "纯棉面巾是34厘米乘76厘米，一条标价19.9元。它没有食品保质期。",
+    "must_keep": [
+      "34厘米",
+      "19.9元",
+      "没有食品保质期"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "tw-wash",
+    "intent": "wash",
+    "product_id": "纯棉面巾",
+    "product_scope": "纯棉面巾",
+    "category": "家居",
+    "conditions": [
+      "只适用于纯棉面巾"
+    ],
+    "claim_key": "wash",
+    "claim_value": "40℃机洗",
+    "question": "纯棉面巾能机洗吗",
+    "answer": "纯棉面巾可以用40℃机洗。深色第一次建议单独洗，可能轻微掉色。",
+    "must_keep": [
+      "40℃",
+      "单独洗"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "tw-shelf",
+    "intent": "shelf",
+    "product_id": "纯棉面巾",
+    "product_scope": "纯棉面巾",
+    "category": "家居",
+    "conditions": [
+      "只适用于纯棉面巾"
+    ],
+    "claim_key": "shelf_life",
+    "claim_value": "无食品保质期",
+    "question": "纯棉面巾有保质期吗",
+    "answer": "纯棉面巾没有食品保质期。它是日用品，不按食品的月份计算。",
+    "must_keep": [
+      "没有食品保质期",
+      "纯棉面巾"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "store-return",
+    "intent": "return",
+    "product_id": null,
+    "product_scope": "通用",
+    "category": "通用",
+    "conditions": [
+      "本店规则",
+      "拆封或洗涤后不再适用无理由"
+    ],
+    "claim_key": "return_rule",
+    "claim_value": "unopened_7_days",
+    "question": "未拆封能不能退货",
+    "answer": "食品未拆封可以在签收后7天内退货。食品拆封后不可以按无理由退货。纯棉面巾没洗过可以退，洗过以后不可以按无理由退。",
+    "must_keep": [
+      "未拆封",
+      "拆封后不可以",
+      "7天"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "store-freight",
+    "intent": "freight",
+    "product_id": null,
+    "product_scope": "通用",
+    "category": "通用",
+    "conditions": [
+      "按整单金额，不是按单个历史聊天"
+    ],
+    "claim_key": "freight",
+    "claim_value": "99元",
+    "question": "满多少钱包邮",
+    "answer": "同一订单满99元包邮。不满99元的运费以结算页显示为准。",
+    "must_keep": [
+      "99元",
+      "结算页"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "store-ship",
+    "intent": "shipping",
+    "product_id": null,
+    "product_scope": "通用",
+    "category": "通用",
+    "conditions": [
+      "没有承运商接口"
+    ],
+    "claim_key": "carrier",
+    "claim_value": "not_guaranteed",
+    "question": "可以指定韵达或顺丰吗",
+    "answer": "本店不能保证指定韵达或顺丰，由仓库随机安排。这里也查不到某一单实际发了哪一家。",
+    "must_keep": [
+      "不能保证",
+      "随机"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "faq_id": "store-price",
+    "intent": "discount",
+    "product_id": null,
+    "product_scope": "通用",
+    "category": "通用",
+    "conditions": [
+      "没有当前满减活动"
+    ],
+    "claim_key": "discount",
+    "claim_value": "no_extra",
+    "question": "还可以再便宜吗",
+    "answer": "不能另报一个优惠价。请按商品标价购买，上面的价格就是模拟店铺的标价。",
+    "must_keep": [
+      "不能另报",
+      "标价"
+    ],
+    "source": "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。",
+    "valid_from": null,
+    "valid_to": null
+  }
+]

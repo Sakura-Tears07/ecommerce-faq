@@ -13,11 +13,17 @@ EMB_PATH = os.environ.get("FAQ_EMB_PATH", "/data/model/Qwen3-Embedding-0.6B")
 EMB_DEVICE = os.environ.get("FAQ_EMB_DEVICE", "cuda:0")
 SGLANG_BASE = os.environ.get("FAQ_SGLANG_URL", "http://127.0.0.1:30000/v1")
 
-# 知识库过大时随机抽样，保证初版能在单卡上较快建完向量索引。
+# 对话语料抽样上限。回答页面不使用这份语料当店铺事实。
 MAX_TRAIN = int(os.environ.get("FAQ_MAX_TRAIN", "50000"))
 SEED = 42
 MAX_LENGTH = 128
 BATCH_SIZE = 64
+# 页面和评测共用。这是进入冲突判断的候选窗口，不是可信度阈值。
+EVIDENCE_WINDOW = 8
+ANSWER_VERSION = "v6-attribute"
+# 页面回答用模拟小店。faqs.json 是上一版回归资料，不直接当现行商品事实。
+CURATED_PATH = ROOT / "data" / "curated" / "shop.json"
+EVAL_DIR = ROOT / "data" / "eval"
 
 # Qwen3-Embedding 建议查询侧使用英文任务说明。
 TASK_INSTRUCTION = (

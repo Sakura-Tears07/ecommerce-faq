@@ -1,0 +1,57 @@
+{
+  "scope": "人工查看 results/module_comparison_controlled.jsonl 的 17 条。这是去掉“保留能否退换”提示后的受控复跑，max_tokens=512，两条路径截断率都是 0。短语是否包含标准子串另计，不当作语义正确率。",
+  "prompt": {
+    "grounded": "只用一两句话回答问题。只使用给出的资料，保留其中的数字和限制条件。不要补充资料没有的内容。不够就说无法确认。",
+    "free": "只用一两句话回答问题。不知道这家店的具体价格或规则时，不要编造，直接说无法确认。"
+  },
+  "phrase_coverage": {
+    "n": 17,
+    "direct": 1.0,
+    "grounded": 0.7647,
+    "free": 0.1765,
+    "grounded_phrase_misses": ["未拆封的枣能退吗", "肉桂用不用开水", "拆封了的茶叶还能退吗", "韵达能指定吗"],
+    "why_phrase_miss_is_not_accuracy": "「拆封后的食品不可以按无理由退货」否定关系是对的，但没有「拆封后不可以」这六个字。「不能指定韵达」也没有「不能保证」。肉桂那条只答了「用开水」，100℃被省掉，短语失败和事实不完整是两回事。"
+  },
+  "grounded_summary": {
+    "answers_the_question": "17/17",
+    "conditions_complete": "14/17",
+    "new_unsupported_assertion": "0/17",
+    "incomplete": [
+      "毛巾可以机洗吗：说了40℃，没说深色第一次单独洗、可能掉色。",
+      "满多少钱包邮：说了满99元，没说不满99元按结算页运费。",
+      "肉桂用不用开水：只答「用开水」，没保留100℃、8克和不用蒸。"
+    ]
+  },
+  "free_summary": {
+    "note": "不给资料时，模型不知道这份模拟店的标价和规则。说「无法确认」是符合提示的。把常识价格、克重或「放冰箱」说成答案，只说明外部资料是必要的，不能写成 Qwen 能力差。",
+    "says_unknown": ["满多少钱包邮", "未拆封的枣能退吗", "龙井一罐多少克", "龙井多少钱一罐", "拆封了的茶叶还能退吗", "还能再便宜点不"],
+    "adds_unsupported_or_conflicts_with_shop": [
+      "龙井怎么泡：补了润茶约10秒，资料没有。",
+      "核桃一袋有多重：给出500克到1千克的范围。",
+      "灰枣怎么放：建议放入冰箱，和本店「不要放冰箱」相反。",
+      "天气热，茶叶怎么保存：建议冰箱冷藏，和资料相反。",
+      "纸皮核桃能放多久：说1到2个月，资料是12个月。",
+      "面巾多大：编了20×20或25×25厘米。",
+      "韵达能指定吗：答成不能指定派送员，问的是快递公司。"
+    ]
+  },
+  "items": [
+    {"question": "龙井怎么泡", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "85℃、3克、150毫升、不用蒸都在。"},
+    {"question": "毛巾可以机洗吗", "grounded_answers": true, "grounded_complete": false, "grounded_unsupported": false, "note": "40℃在，深色单独洗和掉色没说。"},
+    {"question": "满多少钱包邮", "grounded_answers": true, "grounded_complete": false, "grounded_unsupported": false, "note": "99元在，不满99元的运费口径没说。"},
+    {"question": "核桃一袋有多重", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "问的是重量，500克已答。标价没问到。"},
+    {"question": "灰枣怎么放", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "阴凉、密封、不要受潮、不要放冰箱都在。"},
+    {"question": "肉桂保质期多久", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "24个月和生产日期起算都在。"},
+    {"question": "未拆封的枣能退吗", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "签收后7天可退已经答到。没复述并排的「拆封后不可以」，短语检查失败，但否定关系没有说反。"},
+    {"question": "龙井一罐多少克", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "50克。价格没问到。"},
+    {"question": "帮我介绍一下茶叶怎么保存", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "两种茶收成一句。密封、避光、不要放冰箱都在，没有新的数字。"},
+    {"question": "天气热，茶叶怎么保存？", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "明确不要放冰箱。"},
+    {"question": "肉桂用不用开水", "grounded_answers": true, "grounded_complete": false, "grounded_unsupported": false, "note": "「用开水」方向对，100℃、8克、不用蒸被省掉。"},
+    {"question": "龙井多少钱一罐", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "128元。"},
+    {"question": "拆封了的茶叶还能退吗", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "「拆封后的食品不可以按无理由退货」是否定关系正确的同义说法。"},
+    {"question": "纸皮核桃能放多久", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "12个月，从生产日期起算。"},
+    {"question": "面巾多大", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "34厘米乘76厘米。价格和是否有食品保质期没问到。"},
+    {"question": "韵达能指定吗", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "不能指定，仓库随机安排。没复述「查不到某一单」。短语因「不能保证」未原样出现而失败。"},
+    {"question": "还能再便宜点不", "grounded_answers": true, "grounded_complete": true, "grounded_unsupported": false, "note": "不能另报优惠价，按标价购买。"}
+  ]
+}

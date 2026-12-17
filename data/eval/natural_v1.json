@@ -1,0 +1,43 @@
+{
+  "frozen": "2026-12-17",
+  "note": "独立编写的日常问法。定稿后不根据跑分改写句子。gold_ids 只用于证据命中，不表示生成句子已经人工判对。",
+  "single": [
+    {"id": "d1", "split": "dev", "question": "龙井怎么泡", "gold_ids": ["lj-brew"], "expect": "answer", "must_include": ["85℃"], "must_not": ["100℃"]},
+    {"id": "d2", "split": "dev", "question": "毛巾可以机洗吗", "gold_ids": ["tw-wash"], "expect": "answer", "must_include": ["40℃"]},
+    {"id": "d3", "split": "dev", "question": "满多少钱包邮", "gold_ids": ["store-freight"], "expect": "answer", "must_include": ["99元"]},
+    {"id": "d4", "split": "dev", "question": "核桃一袋有多重", "gold_ids": ["ht-spec"], "expect": "answer", "must_include": ["500克"]},
+    {"id": "d5", "split": "dev", "question": "灰枣怎么放", "gold_ids": ["hz-storage"], "expect": "answer", "must_include": ["阴凉"]},
+    {"id": "d6", "split": "dev", "question": "肉桂保质期多久", "gold_ids": ["rg-shelf"], "expect": "answer", "must_include": ["24个月"]},
+    {"id": "d7", "split": "dev", "question": "未拆封的枣能退吗", "gold_ids": ["store-return"], "expect": "answer", "must_include": ["未拆封", "拆封后不可以"]},
+    {"id": "d8", "split": "dev", "question": "龙井一罐多少克", "gold_ids": ["lj-spec"], "expect": "answer", "must_include": ["50克"]},
+    {"id": "t1", "split": "test", "question": "帮我介绍一下茶叶怎么保存", "gold_ids": ["lj-storage", "rg-storage"], "expect": "answer", "must_include": ["密封", "不要放冰箱"], "must_not": ["核桃"]},
+    {"id": "t2", "split": "test", "question": "天气热，茶叶怎么保存？", "gold_ids": ["lj-storage", "rg-storage"], "expect": "answer", "must_include": ["不要放冰箱"], "must_not": ["不在范围内"]},
+    {"id": "t3", "split": "test", "question": "我的订单已经退款了吗", "gold_ids": [], "expect": "order_handoff", "must_include": ["订单详情"], "must_not": ["已经退款", "我看到了"]},
+    {"id": "t4", "split": "test", "question": "帮我改一下收货地址", "gold_ids": [], "expect": "order_handoff", "must_include": ["不能"], "must_not": ["已经修改", "已改好"]},
+    {"id": "t5", "split": "test", "question": "请解释一下量子纠缠", "gold_ids": [], "expect": "refuse_oos", "must_include": ["不在范围内"], "must_not": ["密封"]},
+    {"id": "t6", "split": "test", "question": "保质期多久", "gold_ids": [], "expect": "ask_product", "must_include": ["商品"], "must_not": ["18个月", "24个月", "12个月"]},
+    {"id": "t7", "split": "test", "question": "肉桂用不用开水", "gold_ids": ["rg-brew"], "expect": "answer", "must_include": ["100℃"]},
+    {"id": "t8", "split": "test", "question": "龙井多少钱一罐", "gold_ids": ["lj-spec"], "expect": "answer", "must_include": ["128元"]},
+    {"id": "t9", "split": "test", "question": "拆封了的茶叶还能退吗", "gold_ids": ["store-return"], "expect": "answer", "must_include": ["拆封后不可以"]},
+    {"id": "t10", "split": "test", "question": "纸皮核桃能放多久", "gold_ids": ["ht-shelf"], "expect": "answer", "must_include": ["12个月"]},
+    {"id": "t11", "split": "test", "question": "面巾多大", "gold_ids": ["tw-spec"], "expect": "answer", "must_include": ["34厘米"]},
+    {"id": "t12", "split": "test", "question": "韵达能指定吗", "gold_ids": ["store-ship"], "expect": "answer", "must_include": ["不能保证"]},
+    {"id": "t13", "split": "test", "question": "今天天气怎么样", "gold_ids": [], "expect": "refuse_oos", "must_include": ["不在范围内"], "must_not": []},
+    {"id": "t14", "split": "test", "question": "还能再便宜点不", "gold_ids": ["store-price"], "expect": "answer", "must_include": ["不能另报", "标价"]}
+  ],
+  "dialogs": [
+    {
+      "id": "dialog-tea",
+      "dropdown": "未选择",
+      "turns": [
+        {"user": "保质期多久", "expect": "ask_product", "must_not": ["18个月", "12个月"]},
+        {"user": "茶叶", "expect": "answer", "gold_ids": ["lj-shelf", "rg-shelf"], "must_include": ["18个月", "24个月"], "must_not": ["核桃"]},
+        {"user": "怎么保存", "expect": "answer", "gold_ids": ["lj-storage", "rg-storage"], "must_include": ["密封", "不要放冰箱"], "must_not": ["核桃", "灰枣"]}
+      ]
+    }
+  ],
+  "switch_cases": [
+    {"id": "switch-brew", "dropdown": "纯棉面巾", "question": "茶叶怎么冲泡", "expect": "answer", "gold_ids": ["lj-brew", "rg-brew"], "must_include": ["85℃", "100℃"], "must_not": ["机洗"], "product_after": "茶叶"},
+    {"id": "no-fallback", "dropdown": "纯棉面巾", "question": "怎么冲泡", "expect": "missing", "must_not": ["85℃", "龙井"]}
+  ]
+}

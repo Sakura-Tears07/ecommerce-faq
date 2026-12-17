@@ -1,0 +1,52 @@
+{
+  "answer_version": "v6-attribute",
+  "note": "metrics_v4.json 的文件名早于这一版。下面的哈希对应冻结时的源码、知识库和问法。",
+  "src/answer.py": {
+    "sha256": "7377de429b922bffa09372abc1d1807cb70a09e1ffa49b10a302a0b854831f26",
+    "bytes": 15073
+  },
+  "src/policy.py": {
+    "sha256": "15d08b8596956c0939c43c410f16a113772283691a9d05f365d2caeb7deea178",
+    "bytes": 6825
+  },
+  "src/config.py": {
+    "sha256": "a142f94a71c355071e02ca11860c6850bc8341f575b1e6fbeb234a433c3d54a4",
+    "bytes": 1633
+  },
+  "src/evaluate_v2.py": {
+    "sha256": "562a9f3495bcac197589598bd77e628469a730929459990a895b141e1c5aef60",
+    "bytes": 28437
+  },
+  "src/plot_final.py": {
+    "sha256": "20b9b66c407ff86863a186c5c76c208b5edc9cf30422597d1f30db91262db6a6",
+    "bytes": 4406
+  },
+  "app.py": {
+    "sha256": "06513d4ce42557c2f69bb6642aba722e42c9d34c15ac94a662c7839b67ee4dab",
+    "bytes": 5119
+  },
+  "data/curated/shop.json": {
+    "sha256": "8b33f95d941942922c9248d88ef21e64201f904100ea636ccae9d23e87deebaf",
+    "bytes": 14683
+  },
+  "data/eval/natural_v1.json": {
+    "sha256": "3e59f437e8b48640c993e595744a6ca5374c1aa63bbd2b0ed9dec28dfa6fbe21",
+    "bytes": 4775
+  },
+  "data/eval/regression_found.json": {
+    "sha256": "cbe9a9b3388e6f48a795099ac783e54d1f84a1c4bff63c96d230d2c4dbd806dd",
+    "bytes": 4765
+  },
+  "results/module_comparison.jsonl": {
+    "sha256": "838a6fe54d007d891c738618b8ce69fa8ff8496abd879ab94aadd40f3b21ba8c",
+    "bytes": 34412
+  },
+  "results/module_comparison_controlled.jsonl": {
+    "sha256": "61f603480da785106d5f6c9417d8cd52b754dc1e804450e7a2703269c587a2f2",
+    "bytes": 15643
+  },
+  "results/human_review_controlled.json": {
+    "sha256": "6ecf50b13efee3af9a26a20adf0bfa30737a95618ab57f9ca6c3071f568db104",
+    "bytes": 6019
+  }
+}

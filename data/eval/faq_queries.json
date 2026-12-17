@@ -1,0 +1,1226 @@
+[
+  {
+    "faq_id": "ship-carrier",
+    "split": "dev",
+    "question": "下单时能不能要求必须走韵达",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "ship-carrier",
+    "split": "test",
+    "question": "商家是否保证全程使用顺丰",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "ship-time",
+    "split": "dev",
+    "question": "拍下之后通常什么时候交给快递",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "ship-time",
+    "split": "test",
+    "question": "有没有统一的出库时限",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "freight",
+    "split": "dev",
+    "question": "这份运费需要我自己承担吗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "freight",
+    "split": "test",
+    "question": "满额免运费是否对所有商品成立",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "stock",
+    "split": "dev",
+    "question": "这个规格还能拍到吗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "stock",
+    "split": "test",
+    "question": "仓库是不是还有现货",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "price",
+    "split": "dev",
+    "question": "还能再少一点钱吗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "price",
+    "split": "test",
+    "question": "现在下单有没有额外折扣",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "coupon",
+    "split": "dev",
+    "question": "满减券在付款时没有出现",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "coupon",
+    "split": "test",
+    "question": "卡券的使用门槛以哪里为准",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "return-policy",
+    "split": "dev",
+    "question": "无理由退换是否对所有商品成立",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "return-policy",
+    "split": "test",
+    "question": "拆封之后还能不能按无理由退回",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "exchange",
+    "split": "dev",
+    "question": "拍大了想更换规格",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "exchange",
+    "split": "test",
+    "question": "已经穿过的衣服还能换一件吗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "quality",
+    "split": "dev",
+    "question": "外包装破了里面也不全",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "quality",
+    "split": "test",
+    "question": "少件或者开裂应该找谁处理",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "address-policy",
+    "split": "dev",
+    "question": "电话和收件人填错了怎么办",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "address-policy",
+    "split": "test",
+    "question": "发货前是否还留有改收货信息的入口",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "invoice",
+    "split": "dev",
+    "question": "电子发票在哪里申请",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "invoice",
+    "split": "test",
+    "question": "抬头写错了是否还能重开",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "authentic",
+    "split": "dev",
+    "question": "怎么判断是不是行货",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "authentic",
+    "split": "test",
+    "question": "客服口头保证能当作真伪凭证吗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "color",
+    "split": "dev",
+    "question": "拍照和拿到手的色差大不大",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "color",
+    "split": "test",
+    "question": "显示屏上的颜色能当作标准色吗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "size-general",
+    "split": "dev",
+    "question": "不知道选哪个号",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "size-general",
+    "split": "test",
+    "question": "平时穿的号在这里是否还合适",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "pay-edit",
+    "split": "dev",
+    "question": "订单还停在待付款，数量写错了",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "pay-edit",
+    "split": "test",
+    "question": "未完成支付之前，件数还能不能在页面上调整",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "gift",
+    "split": "dev",
+    "question": "满件会不会额外送东西",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "gift",
+    "split": "test",
+    "question": "以前说过的赠品现在还算数吗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "preorder",
+    "split": "dev",
+    "question": "预售款是不是要等更久",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "preorder",
+    "split": "test",
+    "question": "页面如果写着预售，还能按现货的速度来催吗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "region",
+    "split": "dev",
+    "question": "新疆内蒙古这类地址下得了单吗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "region",
+    "split": "test",
+    "question": "结算时如果提示不可配送，还有别的办法吗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "wash-general",
+    "split": "dev",
+    "question": "能不能机洗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "wash-general",
+    "split": "test",
+    "question": "护理方式应该看吊牌还是看客服回忆",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "batch",
+    "split": "dev",
+    "question": "买多了有没有阶梯价",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "batch",
+    "split": "test",
+    "question": "团购数量上去之后单价会不会变",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "shelf-tea",
+    "split": "dev",
+    "question": "买茶叶时，可存放时间有没有单独说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "shelf-tea",
+    "split": "test",
+    "question": "茶叶的可食用或使用期限能不能照别的品类",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "shelf-dry",
+    "split": "dev",
+    "question": "买干货时，可存放时间有没有单独说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "shelf-dry",
+    "split": "test",
+    "question": "干货的可食用或使用期限能不能照别的品类",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "shelf-short",
+    "split": "dev",
+    "question": "买短保食品时，可存放时间有没有单独说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "shelf-short",
+    "split": "test",
+    "question": "短保食品的可食用或使用期限能不能照别的品类",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "shelf-cloth",
+    "split": "dev",
+    "question": "买服装时，可存放时间有没有单独说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "shelf-cloth",
+    "split": "test",
+    "question": "服装的可食用或使用期限能不能照别的品类",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "shelf-textile",
+    "split": "dev",
+    "question": "买家居纺织时，可存放时间有没有单独说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "shelf-textile",
+    "split": "test",
+    "question": "家居纺织的可食用或使用期限能不能照别的品类",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "shelf-fresh",
+    "split": "dev",
+    "question": "买生鲜时，可存放时间有没有单独说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "shelf-fresh",
+    "split": "test",
+    "question": "生鲜的可食用或使用期限能不能照别的品类",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "steam-dry",
+    "split": "dev",
+    "question": "干货做之前要不要先蒸",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "steam-dry",
+    "split": "test",
+    "question": "把别的食品的蒸法用在干货上对不对",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "steam-short",
+    "split": "dev",
+    "question": "短保食品做之前要不要先蒸",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "steam-short",
+    "split": "test",
+    "question": "把别的食品的蒸法用在短保食品上对不对",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "steam-fresh",
+    "split": "dev",
+    "question": "生鲜做之前要不要先蒸",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "steam-fresh",
+    "split": "test",
+    "question": "把别的食品的蒸法用在生鲜上对不对",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "steam-tea",
+    "split": "dev",
+    "question": "茶叶做之前要不要先蒸",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "steam-tea",
+    "split": "test",
+    "question": "把别的食品的蒸法用在茶叶上对不对",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "pack-dry",
+    "split": "dev",
+    "question": "干货一般用什么材料装",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "pack-dry",
+    "split": "test",
+    "question": "看到别的品类的包装，能当成干货的吗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "pack-textile",
+    "split": "dev",
+    "question": "家居纺织一般用什么材料装",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "pack-textile",
+    "split": "test",
+    "question": "看到别的品类的包装，能当成家居纺织的吗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "pack-tea",
+    "split": "dev",
+    "question": "茶叶一般用什么材料装",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "pack-tea",
+    "split": "test",
+    "question": "看到别的品类的包装，能当成茶叶的吗",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-size",
+    "split": "dev",
+    "question": "关于服装，服装这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-size",
+    "split": "test",
+    "question": "服装能不能借用其他品类的服装说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-pill",
+    "split": "dev",
+    "question": "关于服装，起球这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-pill",
+    "split": "test",
+    "question": "服装能不能借用其他品类的起球说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-shrink",
+    "split": "dev",
+    "question": "关于服装，缩水这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-shrink",
+    "split": "test",
+    "question": "服装能不能借用其他品类的缩水说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-brew",
+    "split": "dev",
+    "question": "关于茶叶，冲泡这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-brew",
+    "split": "test",
+    "question": "茶叶能不能借用其他品类的冲泡说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-storage",
+    "split": "dev",
+    "question": "关于茶叶，密封这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-storage",
+    "split": "test",
+    "question": "茶叶能不能借用其他品类的密封说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "dry-storage",
+    "split": "dev",
+    "question": "关于干货，防潮这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "dry-storage",
+    "split": "test",
+    "question": "干货能不能借用其他品类的防潮说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-storage",
+    "split": "dev",
+    "question": "关于生鲜，冷藏这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-storage",
+    "split": "test",
+    "question": "生鲜能不能借用其他品类的冷藏说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "short-storage",
+    "split": "dev",
+    "question": "关于短保食品，短保这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "short-storage",
+    "split": "test",
+    "question": "短保食品能不能借用其他品类的短保说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "textile-wash",
+    "split": "dev",
+    "question": "关于家居纺织，家居纺织这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "textile-wash",
+    "split": "test",
+    "question": "家居纺织能不能借用其他品类的家居纺织说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "textile-size",
+    "split": "dev",
+    "question": "关于家居纺织，尺寸这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "textile-size",
+    "split": "test",
+    "question": "家居纺织能不能借用其他品类的尺寸说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-ice",
+    "split": "dev",
+    "question": "关于生鲜，冰袋这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-ice",
+    "split": "test",
+    "question": "生鲜能不能借用其他品类的冰袋说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "dry-mold",
+    "split": "dev",
+    "question": "关于干货，发霉这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "dry-mold",
+    "split": "test",
+    "question": "干货能不能借用其他品类的发霉说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-grade",
+    "split": "dev",
+    "question": "关于茶叶，等级这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-grade",
+    "split": "test",
+    "question": "茶叶能不能借用其他品类的等级说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-color",
+    "split": "dev",
+    "question": "关于服装，色差这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-color",
+    "split": "test",
+    "question": "服装能不能借用其他品类的色差说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-date",
+    "split": "dev",
+    "question": "关于生鲜，生产日期这一项怎么判断",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-date",
+    "split": "test",
+    "question": "生鲜能不能借用其他品类的生产日期说法",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "pay-method",
+    "split": "dev",
+    "question": "我想确认支付应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "pay-method",
+    "split": "test",
+    "question": "支付如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "installment",
+    "split": "dev",
+    "question": "我想确认分期应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "installment",
+    "split": "test",
+    "question": "分期如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tax",
+    "split": "dev",
+    "question": "我想确认税费应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tax",
+    "split": "test",
+    "question": "税费如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "custom",
+    "split": "dev",
+    "question": "我想确认定制应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "custom",
+    "split": "test",
+    "question": "定制如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "bundle",
+    "split": "dev",
+    "question": "我想确认套装应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "bundle",
+    "split": "test",
+    "question": "套装如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "origin",
+    "split": "dev",
+    "question": "我想确认产地应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "origin",
+    "split": "test",
+    "question": "产地如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "material",
+    "split": "dev",
+    "question": "我想确认材质应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "material",
+    "split": "test",
+    "question": "材质如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "smell",
+    "split": "dev",
+    "question": "我想确认异味应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "smell",
+    "split": "test",
+    "question": "异味如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "missing",
+    "split": "dev",
+    "question": "我想确认少件应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "missing",
+    "split": "test",
+    "question": "少件如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "wrong-item",
+    "split": "dev",
+    "question": "我想确认发错应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "wrong-item",
+    "split": "test",
+    "question": "发错如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "used",
+    "split": "dev",
+    "question": "我想确认已使用应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "used",
+    "split": "test",
+    "question": "已使用如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "unopened",
+    "split": "dev",
+    "question": "我想确认未拆封应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "unopened",
+    "split": "test",
+    "question": "未拆封如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "holiday",
+    "split": "dev",
+    "question": "我想确认节假日应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "holiday",
+    "split": "test",
+    "question": "节假日如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "night",
+    "split": "dev",
+    "question": "我想确认夜间应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "night",
+    "split": "test",
+    "question": "夜间如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "review",
+    "split": "dev",
+    "question": "我想确认好评应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "review",
+    "split": "test",
+    "question": "好评如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "member",
+    "split": "dev",
+    "question": "我想确认会员应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "member",
+    "split": "test",
+    "question": "会员如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "points",
+    "split": "dev",
+    "question": "我想确认积分应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "points",
+    "split": "test",
+    "question": "积分如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "compare",
+    "split": "dev",
+    "question": "我想确认同款应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "compare",
+    "split": "test",
+    "question": "同款如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "link",
+    "split": "dev",
+    "question": "我想确认链接应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "link",
+    "split": "test",
+    "question": "链接如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "barcode",
+    "split": "dev",
+    "question": "我想确认条码应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "barcode",
+    "split": "test",
+    "question": "条码如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "allergy",
+    "split": "dev",
+    "question": "我想确认配料应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "allergy",
+    "split": "test",
+    "question": "配料如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "child",
+    "split": "dev",
+    "question": "我想确认儿童应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "child",
+    "split": "test",
+    "question": "儿童如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "pet",
+    "split": "dev",
+    "question": "我想确认宠物应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "pet",
+    "split": "test",
+    "question": "宠物如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "electric",
+    "split": "dev",
+    "question": "我想确认功率应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "electric",
+    "split": "test",
+    "question": "功率如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "warranty",
+    "split": "dev",
+    "question": "我想确认保修应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "warranty",
+    "split": "test",
+    "question": "保修如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "install",
+    "split": "dev",
+    "question": "我想确认安装应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "install",
+    "split": "test",
+    "question": "安装如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "stairs",
+    "split": "dev",
+    "question": "我想确认上楼应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "stairs",
+    "split": "test",
+    "question": "上楼如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "sign",
+    "split": "dev",
+    "question": "我想确认签收应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "sign",
+    "split": "test",
+    "question": "签收如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "reject",
+    "split": "dev",
+    "question": "我想确认拒收应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "reject",
+    "split": "test",
+    "question": "拒收如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "partial",
+    "split": "dev",
+    "question": "我想确认部分退应该看页面还是听以前的聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "partial",
+    "split": "test",
+    "question": "部分退如果和某次聊天不一样，听哪个",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-water",
+    "split": "dev",
+    "question": "买茶叶的时候，水温应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-water",
+    "split": "test",
+    "question": "水温这项规则能不能从别的品类搬到茶叶",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-amount",
+    "split": "dev",
+    "question": "买茶叶的时候，投茶量应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-amount",
+    "split": "test",
+    "question": "投茶量这项规则能不能从别的品类搬到茶叶",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "dry-soak",
+    "split": "dev",
+    "question": "买干货的时候，泡发应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "dry-soak",
+    "split": "test",
+    "question": "泡发这项规则能不能从别的品类搬到干货",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "dry-sugar",
+    "split": "dev",
+    "question": "买干货的时候，含糖应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "dry-sugar",
+    "split": "test",
+    "question": "含糖这项规则能不能从别的品类搬到干货",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "short-open",
+    "split": "dev",
+    "question": "买短保食品的时候，开封应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "short-open",
+    "split": "test",
+    "question": "开封这项规则能不能从别的品类搬到短保食品",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "short-baby",
+    "split": "dev",
+    "question": "买短保食品的时候，婴幼儿应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "short-baby",
+    "split": "test",
+    "question": "婴幼儿这项规则能不能从别的品类搬到短保食品",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-lining",
+    "split": "dev",
+    "question": "买服装的时候，里衬应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-lining",
+    "split": "test",
+    "question": "里衬这项规则能不能从别的品类搬到服装",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-stretch",
+    "split": "dev",
+    "question": "买服装的时候，弹性应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-stretch",
+    "split": "test",
+    "question": "弹性这项规则能不能从别的品类搬到服装",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "textile-shrink",
+    "split": "dev",
+    "question": "买家居纺织的时候，缩水应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "textile-shrink",
+    "split": "test",
+    "question": "缩水这项规则能不能从别的品类搬到家居纺织",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "textile-gsm",
+    "split": "dev",
+    "question": "买家居纺织的时候，克重应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "textile-gsm",
+    "split": "test",
+    "question": "克重这项规则能不能从别的品类搬到家居纺织",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-thaw",
+    "split": "dev",
+    "question": "买生鲜的时候，解冻应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-thaw",
+    "split": "test",
+    "question": "解冻这项规则能不能从别的品类搬到生鲜",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-alive",
+    "split": "dev",
+    "question": "买生鲜的时候，存活应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-alive",
+    "split": "test",
+    "question": "存活这项规则能不能从别的品类搬到生鲜",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-season",
+    "split": "dev",
+    "question": "买茶叶的时候，采摘季应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-season",
+    "split": "test",
+    "question": "采摘季这项规则能不能从别的品类搬到茶叶",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "dry-origin",
+    "split": "dev",
+    "question": "买干货的时候，产区应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "dry-origin",
+    "split": "test",
+    "question": "产区这项规则能不能从别的品类搬到干货",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-model",
+    "split": "dev",
+    "question": "买服装的时候，模特应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-model",
+    "split": "test",
+    "question": "模特这项规则能不能从别的品类搬到服装",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "textile-set",
+    "split": "dev",
+    "question": "买家居纺织的时候，套件应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "textile-set",
+    "split": "test",
+    "question": "套件这项规则能不能从别的品类搬到家居纺织",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-season",
+    "split": "dev",
+    "question": "买生鲜的时候，季节应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-season",
+    "split": "test",
+    "question": "季节这项规则能不能从别的品类搬到生鲜",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "short-flavor",
+    "split": "dev",
+    "question": "买短保食品的时候，口味应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "short-flavor",
+    "split": "test",
+    "question": "口味这项规则能不能从别的品类搬到短保食品",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-caffeine",
+    "split": "dev",
+    "question": "买茶叶的时候，咖啡因应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "tea-caffeine",
+    "split": "test",
+    "question": "咖啡因这项规则能不能从别的品类搬到茶叶",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "dry-salt",
+    "split": "dev",
+    "question": "买干货的时候，咸淡应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "dry-salt",
+    "split": "test",
+    "question": "咸淡这项规则能不能从别的品类搬到干货",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-return-wear",
+    "split": "dev",
+    "question": "买服装的时候，试穿应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "cloth-return-wear",
+    "split": "test",
+    "question": "试穿这项规则能不能从别的品类搬到服装",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "textile-colorfast",
+    "split": "dev",
+    "question": "买家居纺织的时候，掉色应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "textile-colorfast",
+    "split": "test",
+    "question": "掉色这项规则能不能从别的品类搬到家居纺织",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-weight-var",
+    "split": "dev",
+    "question": "买生鲜的时候，称重应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "fresh-weight-var",
+    "split": "test",
+    "question": "称重这项规则能不能从别的品类搬到生鲜",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "short-seal",
+    "split": "dev",
+    "question": "买短保食品的时候，封口应该信页面还是旧聊天",
+    "product_scope": "未选择"
+  },
+  {
+    "faq_id": "short-seal",
+    "split": "test",
+    "question": "封口这项规则能不能从别的品类搬到短保食品",
+    "product_scope": "未选择"
+  }
+]

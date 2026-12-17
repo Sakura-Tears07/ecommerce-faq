@@ -1,0 +1,94 @@
+{
+  "task": "模拟小店。证据命中率不是回答正确率。自然问法在 data/eval/natural_v1.json，定稿后不改句子。",
+  "alpha": {
+    "alpha": 0.6,
+    "dev_hit@1": 1.0,
+    "gap_to_second": 0.0,
+    "table": [
+      {
+        "hit@1": 0.875,
+        "hit@5": 1.0,
+        "mrr": 0.9167,
+        "n": 8,
+        "alpha": 0.0
+      },
+      {
+        "hit@1": 0.875,
+        "hit@5": 1.0,
+        "mrr": 0.9375,
+        "n": 8,
+        "alpha": 0.2
+      },
+      {
+        "hit@1": 0.875,
+        "hit@5": 1.0,
+        "mrr": 0.9375,
+        "n": 8,
+        "alpha": 0.4
+      },
+      {
+        "hit@1": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "n": 8,
+        "alpha": 0.6
+      },
+      {
+        "hit@1": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "n": 8,
+        "alpha": 0.8
+      },
+      {
+        "hit@1": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "n": 8,
+        "alpha": 1.0
+      }
+    ],
+    "note": "在这份验证提问上，问题侧索引的 Hit@1 最高是 0.6（1.0）。与次高相差 0.0000。这不是普遍最优参数。"
+  },
+  "gate": {
+    "overlap_min": 0.55,
+    "cosine_min": 0.42,
+    "overlap_floor": 0.0,
+    "negative_max_cosine": 0.3431,
+    "dev_positive_pass": 1.0,
+    "dev_negative_block": 1.0,
+    "note": "门槛来自这份验证问题：范围外问法的最高原始余弦加上 0.08。它不是排序分，也不能写成通用置信度。"
+  },
+  "retrieval": {
+    "dev_question_index": {
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "n": 8
+    },
+    "test_question_index": {
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "n": 9
+    }
+  },
+  "rule_check_failures": [],
+  "behavior_violations": [],
+  "natural": {
+    "n_test": 19,
+    "evidence_hit_rate_among_answered": 1.0,
+    "solved_rate": 1.0,
+    "note": "evidence_hit_rate_among_answered 只说明选中了预期资料，不是回答正确率，也不等于问题已被实质解决。solved_rate 要求决策和必须出现/不能出现的短语都符合。"
+  },
+  "natural_failures": [],
+  "auxiliary_char_f1_trap": {
+    "left": "支持七天无理由退货",
+    "right": "不支持七天无理由退货",
+    "char_f1": 0.9474,
+    "rouge_l": 0.9474,
+    "note": "语义相反，字面重合仍然很高。Char-F1 和 ROUGE-L 只作辅助，不作主指标。"
+  },
+  "not_comparable_to_previous": "上一版 102 条改写问法的 Hit@1 不能和这批自然问法画成提升曲线。",
+  "seed": 42
+}

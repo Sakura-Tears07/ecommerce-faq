@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="160" viewBox="0 0 980 160">
+  <style>text{font-family:"Noto Sans CJK SC",sans-serif;font-size:14px;fill:#1f2933} rect{fill:#f4f7fb;stroke:#334e68;rx:8}</style>
+  <rect x="20" y="50" width="140" height="52"/><text x="62" y="82">分词</text>
+  <rect x="200" y="50" width="220" height="52"/><text x="220" y="74">Qwen3 Transformer</text><text x="236" y="94">28 层，隐藏 1024</text>
+  <rect x="460" y="50" width="160" height="52"/><text x="484" y="82">末位置池化</text>
+  <rect x="660" y="50" width="130" height="52"/><text x="684" y="82">L2 归一化</text>
+  <rect x="820" y="50" width="140" height="52"/><text x="848" y="82">点积相似度</text>
+  <path d="M160 76 H200 M420 76 H460 M620 76 H660 M790 76 H820" stroke="#334e68"/>
+  <text x="20" y="30">查询最大长度 128。查询侧加英文任务说明，资料侧不加。建索引不是训练。</text>
+</svg>
