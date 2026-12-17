@@ -72,7 +72,11 @@ examples = [
 ]
 products = ["未选择", "茶叶", "干货", "家居", "明前龙井", "武夷肉桂", "纸皮核桃", "新疆灰枣", "纯棉面巾"]
 
-with gr.Blocks(title="电商客服 FAQ") as demo:
+with gr.Blocks(
+    title="电商客服 FAQ",
+    theme=gr.themes.Soft(),
+    css="textarea, input, label, .prose, .markdown { color: #1a1a1a !important; } textarea { background: #ffffff !important; }",
+) as demo:
     gr.Markdown(
         f"""# 简易购物自动问答
 模拟小店「山里杂货」：商品问题直接给出资料原句；查订单、改地址转人工。这一页不连接、也不调用 Qwen3-14B。
