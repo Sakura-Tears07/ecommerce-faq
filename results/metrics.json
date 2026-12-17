@@ -1,0 +1,124 @@
+{
+  "retrieval": {
+    "alpha": 0.8,
+    "alpha_tune_dev": [
+      {
+        "char_f1@1": 0.1898,
+        "char_f1@5": 0.3459,
+        "n": 1000,
+        "alpha": 0.0
+      },
+      {
+        "char_f1@1": 0.196,
+        "char_f1@5": 0.3525,
+        "n": 1000,
+        "alpha": 0.2
+      },
+      {
+        "char_f1@1": 0.195,
+        "char_f1@5": 0.3528,
+        "n": 1000,
+        "alpha": 0.4
+      },
+      {
+        "char_f1@1": 0.2,
+        "char_f1@5": 0.3585,
+        "n": 1000,
+        "alpha": 0.6
+      },
+      {
+        "char_f1@1": 0.2001,
+        "char_f1@5": 0.3568,
+        "n": 1000,
+        "alpha": 0.8
+      },
+      {
+        "char_f1@1": 0.1873,
+        "char_f1@5": 0.3501,
+        "n": 1000,
+        "alpha": 1.0
+      }
+    ],
+    "kb_retrieval_test": {
+      "bm25": {
+        "char_f1@1": 0.1803,
+        "char_f1@5": 0.3279,
+        "n": 2135
+      },
+      "dense": {
+        "char_f1@1": 0.1764,
+        "char_f1@5": 0.3366,
+        "n": 2135
+      },
+      "hybrid": {
+        "char_f1@1": 0.1862,
+        "char_f1@5": 0.3401,
+        "n": 2135
+      }
+    },
+    "closed_set_answer_retrieval_test": {
+      "bm25": {
+        "recall@1": 0.0464,
+        "recall@5": 0.1091,
+        "mrr": 0.0812,
+        "n": 2135,
+        "unique_answer_ratio": 0.9227
+      },
+      "dense": {
+        "recall@1": 0.052,
+        "recall@5": 0.1105,
+        "mrr": 0.0877,
+        "n": 2135,
+        "unique_answer_ratio": 0.9227
+      },
+      "hybrid": {
+        "recall@1": 0.059,
+        "recall@5": 0.1185,
+        "mrr": 0.0968,
+        "n": 2135,
+        "unique_answer_ratio": 0.9227
+      }
+    },
+    "ten_candidate_ranking_test": {
+      "bm25": {
+        "candidates": 10,
+        "recall@1": 0.4244,
+        "mrr": 0.5925,
+        "n": 2135
+      },
+      "dense": {
+        "candidates": 10,
+        "recall@1": 0.4689,
+        "mrr": 0.6182,
+        "n": 2135
+      },
+      "hybrid": {
+        "candidates": 10,
+        "recall@1": 0.4876,
+        "mrr": 0.6337,
+        "n": 2135
+      }
+    }
+  },
+  "generation": {
+    "model": "qwen3-14b",
+    "tp_size": 4,
+    "metrics": {
+      "no_retrieval": {
+        "char_f1": 0.1132,
+        "rouge_l": 0.0919,
+        "n": 40
+      },
+      "extractive_top1": {
+        "char_f1": 0.1618,
+        "rouge_l": 0.1396,
+        "n": 40
+      },
+      "rag": {
+        "char_f1": 0.1612,
+        "rouge_l": 0.1322,
+        "n": 40
+      }
+    }
+  }
+}
