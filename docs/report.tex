@@ -1,0 +1,178 @@
+\documentclass[a4paper,11pt,fontset=none]{ctexart}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage{geometry}
+\geometry{margin=2.35cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=black,linkcolor=black}
+\newcommand{\RepoURL}{https://github.com/Sakura-Tears07/ecommerce-faq}
+
+\title{基于预训练语义表示与混合检索的电商FAQ自动应答系统}
+\author{李浩然 \qquad 学号 PB24000199}
+\date{深度学习实践 \qquad 2026年12月}
+
+\begin{document}
+\maketitle
+
+\section{任务和方案}
+
+本作业实现一个简易购物自动问答系统。顾客用口语提问，系统根据店铺资料回答商品规格、保存、冲泡和退货规则。订单进度、改地址没有查询接口，因此固定转去订单详情或人工，不声称已经办完。
+
+线上回答直接输出资料原句，不调用 Qwen3-14B。深度学习主体是预训练语义编码器 Qwen3-Embedding-0.6B：把问题和资料编成向量，再与自写的字符 BM25 混合检索。建索引只是把 21 条资料编码一次，不是训练，报告里没有损失曲线。作业没有要求必须微调，因此没有为了形式增加训练。
+
+当前方案是这样选定的。早期曾把公开客服对话里的原话当成当前订单结果，模型会说出「已经退款」这类无法核实的话。改成模拟商品卡之后，事实边界清楚了。生成模型即使拿到资料，仍会省略限制条件，或把「不能保证」说得更绝对，所以页面改为原句。Qwen3-14B 只留在生成对照里，用来说明这种差别，不用来给顾客实时写答案。
+
+\section{数据}
+
+三套对象分开，不能看成用同一批对话训练了当前模型。
+
+\begin{table}[ht]
+\centering
+\caption{三套数据各自的用途}
+\begin{tabular}{p{2.4cm}p{5.5cm}p{5.6cm}}
+\toprule
+对象 & 规模 & 用途 \\
+\midrule
+公开客服对话 & 清洗后训练 30791、验证 2880、测试 2979 & 清洗规则和早期检索。不是当前商品事实 \\
+模拟知识库 & 5 个商品、21 条资料 & 页面回答的唯一事实来源 \\
+问法 & 验证 8 条；回归记录 19 条；后补 18 条 & 选择参数和验收。已经参与过修改 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+公开语料是魔搭「电商客服\_单轮对话」，
+\href{https://www.modelscope.cn/datasets/modelscope_mp_677764216/E_commerce_Customer_Service}{数据集页面}，
+许可证 Apache-2.0。它不是 Zhang 等人在 COLING 2018 发布、存放在 Google Drive 上的淘宝 ECD。原始划分是训练 226600、验证 16205、测试 3320。
+
+清洗和划分按下面的顺序做，脚本是 \path{src/prepare_data.py}。
+
+\begin{enumerate}
+\item 归一化：压缩空白，去掉首尾多余空格。近重复分组时再做 NFKC，并保留数字中间的小数点，因此 19.9 和 199 不会并成一组。
+\item 有效信息过滤：问句和答句都要含有信息。整句在去掉「亲」「您好」之后只剩「嗯嗯好的」「好的亲亲」这类寒暄，就删除。含有数字、否定，或「保存、密封、避光、纯棉、机洗、怎么、冲泡」等内容的句子保留。「有货吗」「包邮吗」不会被当成寒暄删掉。
+\item 问答对去重：问句和答句完全相同的只留一条。问句相同但答句不同的都保留，避免把互相矛盾的答复悄悄并成一条。
+\item 问题分组划分：验证集和测试集原来有 169 个近重复组同时出现。按问题分组后，用组键的 MD5 重新放进验证或测试，两组交集变为 0。
+\item 训练集排除重叠组：训练问句如果和验证或测试属于同一近重复组，就从训练中去掉。再按类别比例抽样，种子 42，上限 50000。过滤后训练还剩 36814 条，排除重叠并抽样后是 30791 条。验证和测试重划分后是 2880 和 2979。
+\end{enumerate}
+
+组交集为 0 只说明这套分组规则下没有残留的交叉组，不是已经排除了所有语义近重复。这批对话不进入页面。
+
+模拟知识库写在 \path{data/curated/shop.json}。商品是明前龙井、武夷肉桂、纸皮核桃、新疆灰枣和纯棉面巾，另有包邮、退货、快递和议价规则。每条都标明是为演示编写的，不能说成从某一句闲聊里核对过。
+
+\section{系统结构和模型}
+
+图~\ref{fig:system} 是在线路径。问题和当前会话先识别商品与意图，并判断是不是订单操作。订单请求不检索。现货、产地、礼盒等资料里没有的属性直接说明无法确认。「灰枣怎么放」这种同义说法仍按保存回答。其余问题先按商品范围过滤，再做混合排序，然后检查资料是否覆盖所问属性。命中的句子原样输出。一条资料可以同时覆盖价格和规格，不会因为去重就说规格没找到。
+
+下拉框只有在用户改成另一个商品时才覆盖会话。「未选择」不清空已经记住的商品。页面回显上一轮商品，不算用户又选了一次。
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{系统流程.pdf}
+\caption{在线回答流程。订单和未提供的属性不进入检索。}
+\label{fig:system}
+\end{figure}
+
+图~\ref{fig:encoder} 是语义编码器。本地 Qwen3-Embedding-0.6B 为 28 层 Transformer，隐藏维度 1024。实现取末位置向量，做 L2 归一化，查询与资料的相似度是归一化向量的点积。代码里的最大长度是 128。查询侧加一句英文任务说明，资料侧不加。模型说明见
+\href{https://huggingface.co/Qwen/Qwen3-Embedding-0.6B}{Qwen3-Embedding-0.6B}。
+字符 BM25 使用一元和二元字符，写在 \path{src/bm25.py}，没有调用现成的检索库。混合分数是两路分数各自做列内最小--最大归一化后的加权和，权重 $\alpha$ 乘在向量一侧。这个排序分不是可信度。
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{编码器.pdf}
+\caption{Qwen3-Embedding-0.6B 的使用方式。建索引不是训练。}
+\label{fig:encoder}
+\end{figure}
+
+Qwen3-14B 是 40 层、隐藏维度 5120 的因果语言模型，说明见
+\href{https://huggingface.co/Qwen/Qwen3-14B}{Qwen3-14B}。
+它在四张 RTX 5090 上用 SGLang 做张量并行，只参与生成对照。系列说明见 \href{https://github.com/QwenLM/Qwen3}{Qwen3 仓库}。
+
+自主实现的部分是：字符 BM25、混合打分、商品与意图识别、会话和下拉框、属性覆盖判断、证据门槛、模拟知识库，以及评测和作图。直接使用的组件是 PyTorch、\href{https://github.com/huggingface/transformers}{Transformers}、\href{https://github.com/sgl-project/sglang}{SGLang}、\href{https://www.gradio.app}{Gradio}，以及上面两个 Qwen 预训练模型。没有改它们的权重。
+
+\section{环境、参数和五次修改}
+
+硬件是 4 张 32GB 的 RTX 5090。页面编码放在 CPU 上，避免和 14B 服务抢显存。演示依赖见 \path{requirements.txt}。torch 2.11.0+cu130、transformers 5.12.1 和 sglang 0.5.16 来自本机 conda 环境，不在这份依赖里再装一套。
+
+\begin{table}[ht]
+\centering
+\caption{页面固定使用的检索参数。配置文件是 config/retrieval.json}
+\begin{tabular}{ll}
+\toprule
+参数 & 取值 \\
+\midrule
+混合权重 $\alpha$ & 0.6 \\
+余弦门槛 & 0.42 \\
+字面重合门槛 & 0.55 \\
+查询最大长度 & 128 \\
+生成对照温度 & 0 \\
+历史生成上限 & 160 token \\
+受控生成上限 & 512 token \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$\alpha$ 在 8 条验证问法上，0.6、0.8 和 1.0 的 Hit@1 都是 1.0，这个小集合分不出它们，页面采用先达到最高值的 0.6。余弦门槛是这组范围外问法的最高原始余弦 0.3431 加 0.08。缺少配置文件时程序直接报错，不会退回 0.5、0.62 或 0.45。向量索引可以在新环境里重建，参数不跟被 Git 忽略的 \path{data/index/} 走。
+
+有代表性的修改有五次。
+
+\begin{enumerate}
+\item 聊天记录不等于事实。客服原话会被说成当前订单已经退款。改为模拟商品卡，订单请求使用固定转交话术。
+\item 会话里有两套商品状态。下拉框改了，旧的商品列表仍被优先使用，选了面巾仍在回答龙井。现在只有用户真正改下拉框才替换列表。
+\item 多属性被去重误伤。「价格和规格」用的是同一句「50 克、128 元」，去重后系统又说规格没找到。覆盖按「商品 + 属性」记录，展示时才去重。
+\item 生成会加上资料里没有的话。核桃保质期的原句之后，模型补过「12 个月内食用都可以」。线上改为直接输出原句。
+\item 评测口径。证据命中率不是回答正确率。字面重合会给相反句子很高的分数：「支持七天无理由退货」和「不支持七天无理由退货」的字符 F1 是 0.9474。短语没对上，也不等于否定关系错了。
+\end{enumerate}
+
+\section{实验}
+
+下面的数字都来自同一批已经参与过修改的问法。它们可以检查系统有没有守住已经修过的边界，不能写成对未见用户问题的泛化。
+
+检索对照使用 17 条带标准证据的回归问法。BM25、纯向量、混合的 Hit@1 是 0.8824、1.00、1.00，MRR 是 0.9412、1.00、1.00。这 17 条上向量好于 BM25，混合没有好于纯向量。见图~\ref{fig:retrieval}。
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.86\textwidth]{../results/retrieval_compare.png}
+\caption{检索对照。$n=17$，纯向量与混合打平。}
+\label{fig:retrieval}
+\end{figure}
+
+回答对照不要叫正确率。直接回原句、历史带资料生成、不给资料生成的短语覆盖是 17/17、13/17、3/17。历史设定的提示允许补充解释，上限 160 token，带资料的 11/17 条因为长度结束，所以这 13/17 同时受到提示、长度和截断的影响。受控复跑把上限放到 512，两条提示都要求一两句话、不够就说无法确认，带资料的提示不再要求「保留能否退换」。这次 17/17 都正常结束，短语覆盖仍是 17/17、13/17、3/17。不给资料的模型不知道模拟店价格，说无法确认是预期，不能据此说 Qwen 能力差。
+
+人工重读发生在 2026 年 12 月 17 日，阅读者是项目整理者，不是外部盲审，也没有重新生成答案。标准写在 \path{results/human_review_controlled.json}，原始输出在 \path{results/module_comparison_controlled.jsonl}。两个判断分开：
+
+\begin{itemize}
+\item 问题是否得到充分回答：覆盖用户实际问到的内容。问重量时，同一句资料里的价格不必复述。
+\item 原资料关键信息是否保留：所问事项上的数字、否定和限制条件还在不在。
+\end{itemize}
+
+另外单独标记承诺强度。按这个标准，17 条带资料输出都答到了问题；12 条保留了所问事项的关键信息；没有新增资料里不存在的数字或相反结论。未完整保留的是：毛巾的掉色提醒、不满 99 元的运费、未拆封退货旁边的「拆封后不可以」、肉桂冲泡被省成「用开水」。韵达一条需要单独看：资料写的是「不能保证指定韵达或顺丰」，生成写成「不能指定韵达」。否定被说得更绝对，不能当成完全一致的同义表达。见图~\ref{fig:answer}。
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{../results/answer_compare.png}
+\caption{回答方案对照。短语覆盖、截断、耗时和人工重读分开列出。}
+\label{fig:answer}
+\end{figure}
+
+回归检查的分母也不能混用。原有回归记录 19 条，其中带标准证据且期望回答的轮次 12 条，单轮且有标准证据的问法 9 条，后来加入的回归例 18 条。列出的断言在本次代码上没有失败。见图~\ref{fig:denoms}。早期公开对话实验的分数不和这些数字连成上升曲线。
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.86\textwidth]{../results/regression_denominators.png}
+\caption{四组分母。它们不是同一次实验的正确率。}
+\label{fig:denoms}
+\end{figure}
+
+\section{运行、代码和局限}
+
+最小演示不需要 14B，也不需要公开语料。安装 \path{requirements.txt} 里的四项，准备本机的 Qwen3-Embedding-0.6B，然后构建 21 条资料的索引并启动页面。索引可以重建，\path{config/retrieval.json} 不需要重建。完整实验才下载公开语料并启动 14B。步骤写在仓库 README。
+
+代码仓库：\url{\RepoURL}
+
+演示是仓库里的同名 GIF，约 70 秒，由正在运行的页面逐帧截取，不是另做的示意图。顺序是：打开页面，龙井冲泡后追问保质期，下拉框改成面巾并问怎么洗，同时问两种茶的价格，问龙井是否有现货，再问退款状态。页面回答来自资料原句和固定话术，不是每一轮都由 14B 生成。
+
+局限也很明确。商品只有 5 个，资料只有 21 条，而且是为演示编写的。问法数量少，并且已经用来修过系统，不能代表真实客服分布。混合检索没有在这 17 条上超过纯向量。人工重读不是独立盲审。没有订单、物流和支付接口，所以相关请求只能转交。没有微调。
+\end{document}

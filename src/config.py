@@ -21,9 +21,10 @@ BATCH_SIZE = 64
 # 页面和评测共用。这是进入冲突判断的候选窗口，不是可信度阈值。
 EVIDENCE_WINDOW = 8
 ANSWER_VERSION = "v6-attribute"
-# 页面回答用模拟小店。faqs.json 是上一版回归资料，不直接当现行商品事实。
+# 页面回答用模拟小店。检索权重和门槛在 config/retrieval.json，不跟索引文件走。
 CURATED_PATH = ROOT / "data" / "curated" / "shop.json"
 EVAL_DIR = ROOT / "data" / "eval"
+RETRIEVAL_CONFIG = ROOT / "config" / "retrieval.json"
 
 # Qwen3-Embedding 建议查询侧使用英文任务说明。
 TASK_INSTRUCTION = (

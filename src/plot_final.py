@@ -53,17 +53,17 @@ def main() -> None:
     phrase = review["phrase_coverage"]
     grounded_review = review["grounded_summary"]
     table = [
-        ["直接回原句", f"{phrase['direct']:.2f}", "不适用", f"{_mean(historical, 'direct_seconds')} 秒", "输出资料原句"],
-        ["带资料生成，历史 160 tokens", f"{metrics['module_comparison']['answer']['constrained_phrase_rate']:.2f}", _rate(historical, "constrained_finish_reason", "length"), f"{_mean(historical, 'constrained_seconds')} 秒", "未做这次人工审核"],
-        ["带资料生成，受控 512 tokens", f"{phrase['grounded']:.2f}", _rate(controlled_rows, "grounded_finish_reason", "length"), f"{_mean(controlled_rows, 'grounded_seconds')} 秒", f"答到{grounded_review['answers_the_question']}；完整{grounded_review['conditions_complete']}；无依据{grounded_review['new_unsupported_assertion']}"],
-        ["不给资料生成，受控 512 tokens", f"{phrase['free']:.2f}", _rate(controlled_rows, "free_finish_reason", "length"), f"{_mean(controlled_rows, 'free_seconds')} 秒", "不知道本店价格时说无法确认，是预期"],
+        ["直接回原句", phrase["direct"], "不适用", f"{_mean(historical, 'direct_seconds')} 秒", "输出资料原句"],
+        ["带资料生成，历史 160 tokens", f"{round(metrics['module_comparison']['answer']['constrained_phrase_rate'] * 17)}/17", _rate(historical, "constrained_finish_reason", "length"), f"{_mean(historical, 'constrained_seconds')} 秒", "未做这次人工审核"],
+        ["带资料生成，受控 512 tokens", phrase["grounded"], _rate(controlled_rows, "grounded_finish_reason", "length"), f"{_mean(controlled_rows, 'grounded_seconds')} 秒", f"问到{grounded_review['answers_the_question']}；要点保留{grounded_review['retains_key_information']}；语气变化{grounded_review['commitment_shift']}"],
+        ["不给资料生成，受控 512 tokens", phrase["free"], _rate(controlled_rows, "free_finish_reason", "length"), f"{_mean(controlled_rows, 'free_seconds')} 秒", "不知道本店价格时说无法确认，是预期"],
     ]
-    figure, axis = plt.subplots(figsize=(13.6, 3.6))
+    figure, axis = plt.subplots(figsize=(15.2, 3.8))
     axis.axis("off")
     axis.set_title("回答方案对照（n=17，固定回归问法）。短语覆盖不是语义正确率", pad=8)
     shown = axis.table(cellText=table, colLabels=["方案", "短语覆盖", "截断", "平均耗时", "人工查看"], loc="center")
     shown.auto_set_font_size(False)
-    shown.set_fontsize(10)
+    shown.set_fontsize(9)
     shown.scale(1, 1.7)
     figure.tight_layout()
     figure.savefig(RESULTS / "answer_compare.png", dpi=140)

@@ -9,7 +9,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from answer import answer_turn, apply_dropdown, remember_shown
-from config import EVAL_DIR, INDEX_DIR, RESULTS_DIR, SEED
+from config import EVAL_DIR, RESULTS_DIR, SEED
 from curated_index import CuratedIndex
 from embedder import Embedder
 from llm_client import LLMUnavailable, QwenClient
@@ -18,11 +18,6 @@ from textutil import char_f1, mean, rouge_l
 
 ALPHAS = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
 NEGATIVES = ["请解释一下", "随便聊聊", "今天心情怎么样", "帮我写作业"]
-
-
-def load_queries(split: str) -> list[dict]:
-    rows = json.loads((EVAL_DIR / "faq_queries.json").read_text(encoding="utf-8"))
-    return [row for row in rows if row["split"] == split]
 
 
 def ranking_metrics(index: CuratedIndex, embedder: Embedder, queries: list[dict], alpha: float, mode: str) -> dict:
@@ -56,10 +51,14 @@ def tune_alpha(index, embedder, dev_queries) -> dict:
         f"在这份验证提问上，问题侧索引的 Hit@1 最高是 {best_alpha}（{best_hit}）。"
         f"与次高相差 {gap:.4f}。这不是普遍最优参数。"
     )
-    payload = {"alpha": best_alpha, "dev_hit@1": best_hit, "gap_to_second": round(gap, 4), "table": table, "note": note}
-    (INDEX_DIR / "curated_alpha.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    index.alpha = best_alpha
-    index.alpha_note = note
+    payload = {
+        "alpha": best_alpha,
+        "dev_hit@1": best_hit,
+        "gap_to_second": round(gap, 4),
+        "table": table,
+        "note": note + " 页面使用 config/retrieval.json，不读取 data/index 里的参数文件。",
+        "serving_alpha": index.alpha,
+    }
     return payload
 
 
@@ -94,8 +93,11 @@ def tune_gate(index, embedder, dev_queries) -> dict:
         "dev_negative_block": round(blocked, 4),
         "note": "门槛来自这份验证问题：范围外问法的最高原始余弦加上 0.08。它不是排序分，也不能写成通用置信度。",
     }
-    (INDEX_DIR / "gate.json").write_text(json.dumps(best_key, ensure_ascii=False, indent=2), encoding="utf-8")
-    index.gate.update(best_key)
+    best_key["serving_gate"] = {
+        "overlap_min": index.gate["overlap_min"],
+        "cosine_min": index.gate["cosine_min"],
+        "overlap_floor": index.gate["overlap_floor"],
+    }
     print(" gate", best_key, flush=True)
     return best_key
 
@@ -355,8 +357,6 @@ def controlled_compare(index, embedder, client, rows: list[dict]) -> dict:
     """历史对照之外的一次受控生成。提示更短，输出上限 512，并单独记录截断。"""
     import time
 
-    from engine import free_messages
-
     path = RESULTS_DIR / "module_comparison_controlled.jsonl"
     path.write_text("", encoding="utf-8")
     grounded_prompt = "只用一两句话回答问题。只使用给出的资料，保留其中的数字和限制条件。不要补充资料没有的内容。不够就说无法确认。"
@@ -418,10 +418,18 @@ def controlled_compare(index, embedder, client, rows: list[dict]) -> dict:
     }
 
 
+def historical_free_messages(question: str) -> list[dict]:
+    """保留第一次生成对照的提示，避免以后重跑时换成另一套说法。"""
+    system = (
+        "你是店铺里的电商客服。请用 1 到 3 句口语回答顾客。\n"
+        "不要编造具体价格、库存和发货时效。不确定就说明需要顾客补充商品或订单信息。\n"
+        "只输出给顾客看的回答。"
+    )
+    return [{"role": "system", "content": system}, {"role": "user", "content": "顾客问题：" + question}]
+
+
 def module_comparison(index, embedder, client, rows: list[dict]) -> dict:
     import time
-
-    from engine import free_messages
 
     retrieval = {}
     for name, alpha in (("bm25", 0.0), ("dense", 1.0), ("hybrid", index.alpha)):
@@ -448,7 +456,7 @@ def module_comparison(index, embedder, client, rows: list[dict]) -> dict:
             finish = rewritten.get("finish_reason")
             extras = [sent.strip() for sent in constrained_text.replace("。", "。\n").split("\n") if sent.strip() and sent.strip() not in evidence]
             started = time.perf_counter()
-            free = client.generate_result(free_messages(row["question"]))
+            free = client.generate_result(historical_free_messages(row["question"]))
             free_s = time.perf_counter() - started
             free_text = free.get("text") or ""
             free_finish = free.get("finish_reason")

@@ -133,7 +133,7 @@
     "human_review": "results/human_review_controlled.json",
     "path": "/home/lihaoran/school/Deeplearning/BIG/ecommerce-faq/results/module_comparison_controlled.jsonl",
     "earlier_prompt_record": "results/module_comparison_controlled_returncue.jsonl",
-    "note": "受控复跑不覆盖 module_comparison.jsonl。两条提示都要求一两句话、不够就说无法确认。带资料的提示不再要求保留退换说法。短语覆盖率不是语义正确率。带资料生成人工查看：答到问题 17/17，条件完整 14/17，无依据新增 0/17。"
+    "note": "受控复跑不覆盖 module_comparison.jsonl。短语覆盖不是语义正确率。2026-12-17 按统一标准重读：问到的内容 17/17，所问事项的关键信息保留 12/17，承诺强度变化 1/17。见 human_review_controlled.json。"
   },
   "auxiliary_char_f1_trap": {
     "left": "支持七天无理由退货",

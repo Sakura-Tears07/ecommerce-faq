@@ -7,8 +7,8 @@ from datetime import datetime, timezone
 import numpy as np
 
 from bm25 import CharBM25
-from config import ANSWER_VERSION, CURATED_PATH, EMB_PATH, INDEX_DIR, MAX_LENGTH, TASK_INSTRUCTION
-from engine import combine
+from config import ANSWER_VERSION, CURATED_PATH, EMB_PATH, INDEX_DIR, MAX_LENGTH, RETRIEVAL_CONFIG, TASK_INSTRUCTION
+from hybrid import combine
 from textutil import char_ngrams
 
 
@@ -76,17 +76,17 @@ class CuratedIndex:
         self.question_emb = np.load(INDEX_DIR / "curated_question.npy").astype(np.float32)
         self.qa_emb = np.load(INDEX_DIR / "curated_qa.npy").astype(np.float32)
         self.question_bm25 = CharBM25.load(INDEX_DIR, "curated_question")
-        alpha_path = INDEX_DIR / "curated_alpha.json"
-        self.alpha = 0.5
-        self.alpha_note = "尚未在验证提问上选择，暂用 0.5"
-        if alpha_path.exists():
-            payload = json.loads(alpha_path.read_text(encoding="utf-8"))
-            self.alpha = float(payload["alpha"])
-            self.alpha_note = payload.get("note", "")
-        gate_path = INDEX_DIR / "gate.json"
-        self.gate = {"overlap_min": 0.45, "cosine_min": 0.62, "overlap_floor": 0.28}
-        if gate_path.exists():
-            self.gate.update(json.loads(gate_path.read_text(encoding="utf-8")))
+        if not RETRIEVAL_CONFIG.is_file():
+            raise ManifestError(f"缺少检索配置 {RETRIEVAL_CONFIG}。页面不使用另一套默认权重或门槛。")
+        retrieval = json.loads(RETRIEVAL_CONFIG.read_text(encoding="utf-8"))
+        self.alpha = float(retrieval["alpha"])
+        self.alpha_note = retrieval.get("alpha_note", "")
+        self.gate = {
+            "overlap_min": float(retrieval["overlap_min"]),
+            "cosine_min": float(retrieval["cosine_min"]),
+            "overlap_floor": float(retrieval["overlap_floor"]),
+        }
+        self.retrieval_config = str(RETRIEVAL_CONFIG)
 
     def rank(
         self,

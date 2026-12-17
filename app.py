@@ -13,35 +13,15 @@ from answer import apply_dropdown, answer_turn, remember_shown
 from config import ANSWER_VERSION, DATASET_NAME, DATASET_URL, EMB_PATH, LLM_PATH
 from curated_index import CuratedIndex, ManifestError
 from embedder import Embedder
-from llm_client import LLMUnavailable, QwenClient
 
 try:
     INDEX = CuratedIndex()
     LOAD_ERROR = ""
-except (ManifestError, FileNotFoundError) as exc:
+except (ManifestError, FileNotFoundError, KeyError) as exc:
     INDEX = None
     LOAD_ERROR = str(exc)
 
 EMBEDDER = Embedder("cpu")
-CLIENT: QwenClient | None = None
-
-
-def connect() -> tuple[QwenClient | None, str]:
-    global CLIENT
-    try:
-        if CLIENT is None:
-            CLIENT = QwenClient()
-        else:
-            CLIENT.ping()
-        return CLIENT, f"Qwen3-14B 已连接（{CLIENT.model_name}，4 卡张量并行）"
-    except LLMUnavailable:
-        CLIENT = None
-        try:
-            CLIENT = QwenClient()
-            return CLIENT, f"Qwen3-14B 已重新连上（{CLIENT.model_name}）"
-        except LLMUnavailable as exc:
-            CLIENT = None
-            return None, f"生成服务不可用：{exc}"
 
 
 def respond(question: str, product: str, session_json: str):

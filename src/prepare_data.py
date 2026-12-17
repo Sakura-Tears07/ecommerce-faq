@@ -185,7 +185,7 @@ def main() -> None:
         "dataset_name": DATASET_NAME,
         "dataset_url": DATASET_URL,
         "license": DATASET_LICENSE,
-        "role": "对话检索实验语料。页面回答使用 data/curated/faqs.json，不把这里的原话当店铺事实。",
+        "role": "对话检索实验语料。页面回答使用 data/curated/shop.json，不把这里的原话当店铺事实。",
         "raw_count": {split: len(rows) for split, rows in raw.items()},
         "filtered_count": {split: len(rows) for split, rows in filtered.items()},
         "dev_test_group_overlap_before": overlap_before,
