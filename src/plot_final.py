@@ -44,7 +44,7 @@ def main() -> None:
     axis.bar(x + 0.18, mrr, 0.36, label="MRR")
     axis.set_xticks(x, names)
     axis.set_ylim(0, 1.15)
-    axis.set_title("检索对照（n=17，固定回归问法；纯向量与混合打平）")
+    axis.set_title("检索对照（17 条问法）")
     axis.legend()
     figure.tight_layout()
     figure.savefig(RESULTS / "retrieval_compare.png", dpi=140)
@@ -60,7 +60,7 @@ def main() -> None:
     ]
     figure, axis = plt.subplots(figsize=(15.2, 3.8))
     axis.axis("off")
-    axis.set_title("回答方案对照（n=17，固定回归问法）。短语覆盖不是语义正确率", pad=8)
+    axis.set_title("回答方案对照（17 条问法）", pad=8)
     shown = axis.table(cellText=table, colLabels=["方案", "短语覆盖", "截断", "平均耗时", "人工查看"], loc="center")
     shown.auto_set_font_size(False)
     shown.set_fontsize(9)
@@ -74,7 +74,7 @@ def main() -> None:
     counts = [summary["n_test_records"], summary["evidence_hit_denominator"], summary["single_turn_with_gold_n"], found.get("n", 0)]
     axis.bar(labels, counts, color="#54A24B")
     axis.set_ylabel("条数")
-    axis.set_title("回归检查的分母，不是同一次实验的正确率")
+    axis.set_title("回归检查的条目数量")
     for index, value in enumerate(counts):
         axis.text(index, value + 0.3, str(value), ha="center")
     figure.tight_layout()

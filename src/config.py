@@ -18,7 +18,7 @@ MAX_TRAIN = int(os.environ.get("FAQ_MAX_TRAIN", "50000"))
 SEED = 42
 MAX_LENGTH = 128
 BATCH_SIZE = 64
-# 页面和评测共用。这是进入冲突判断的候选窗口，不是可信度阈值。
+# 进入后续判断的候选条数。
 EVIDENCE_WINDOW = 8
 ANSWER_VERSION = "v6-attribute"
 # 页面回答用模拟小店。检索权重和门槛在 config/retrieval.json，不跟索引文件走。

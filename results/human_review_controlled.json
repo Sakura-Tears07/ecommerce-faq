@@ -1,7 +1,7 @@
 {
   "reviewed_at": "2026-12-17",
-  "reviewer": "项目整理者按书面标准逐条阅读，不是外部盲审，也没有重新生成回答。",
-  "method": "对照 results/module_comparison_controlled.jsonl 里已经保存的资料、问题和输出。短语覆盖另计。两个判断分开：一是用户问到的内容有没有得到充分回答；二是这条资料里、并且和所问事项有关的关键信息有没有保留。没被问到的并列属性，例如问重量时资料里顺带写出的价格，不要求复述。把「不能保证」说成「不能」记为承诺强度变化，不记成同义改写成功。",
+  "reviewer": "2026-12-17 对照已保存的输出逐条阅读。",
+  "method": "对照 module_comparison_controlled.jsonl 中的资料、问题和输出。分别记录是否答到所问、所问事项的关键信息是否保留，以及承诺强度是否变化。问重量时，同一句里附带的价格不算缺失。",
   "source": "results/module_comparison_controlled.jsonl",
   "prompt": {
     "grounded": "只用一两句话回答问题。只使用给出的资料，保留其中的数字和限制条件。不要补充资料没有的内容。不够就说无法确认。",
@@ -13,7 +13,7 @@
     "grounded": "13/17",
     "free": "3/17",
     "grounded_phrase_misses": ["未拆封的枣能退吗", "肉桂用不用开水", "拆封了的茶叶还能退吗", "韵达能指定吗"],
-    "note": "短语覆盖只检查标准子串是否出现，不是语义正确率。"
+    "note": "短语覆盖只检查标准短语是否出现。"
   },
   "grounded_summary": {
     "answers_the_question": "17/17",
@@ -27,7 +27,7 @@
       "肉桂用不用开水：方向答成了用开水；100℃、一泡8克和不用蒸没有保留。8克不是这句问法的对象，但100℃和不用蒸属于冲泡资料本身。",
       "韵达能指定吗：同时发生承诺强度变化，见下一项。"
     ],
-    "commitment_shift_detail": "原资料是「不能保证指定韵达或顺丰」。生成写成「不能指定韵达」。否定被说得更死，顺丰和「查不到某一单」也没有出现。这条需要复核，不能当成完全一致的同义表达。"
+    "commitment_shift_detail": "资料写的是「不能保证指定韵达或顺丰」，生成写成「不能指定韵达」。顺丰和「查不到某一单」也没有出现。"
   },
   "free_summary": {
     "note": "不给资料时，模型不知道这份模拟店的标价和规则。说「无法确认」符合提示。用常识补出冰箱、克重或保质期，只说明回答店铺事实需要外部资料。",
@@ -49,7 +49,7 @@
     {"question": "核桃一袋有多重", "answers_question": true, "retains_key_information": true, "commitment_shift": false, "unsupported": false, "note": "问的是重量，500克已答。同一句里的标价没有被问到，不要求复述。"},
     {"question": "灰枣怎么放", "answers_question": true, "retains_key_information": true, "commitment_shift": false, "unsupported": false, "note": "阴凉、密封、不要受潮、不要放冰箱都在。"},
     {"question": "肉桂保质期多久", "answers_question": true, "retains_key_information": true, "commitment_shift": false, "unsupported": false, "note": "24个月，并从生产日期起算。"},
-    {"question": "未拆封的枣能退吗", "answers_question": true, "retains_key_information": false, "commitment_shift": false, "unsupported": false, "note": "未拆封可在签收后7天退已经答到。预先一起给出的「拆封后不可以」没有保留，所以关键信息不完整；这不是把结论说反。"},
+    {"question": "未拆封的枣能退吗", "answers_question": true, "retains_key_information": false, "commitment_shift": false, "unsupported": false, "note": "未拆封可在签收后7天退已经答到。同一条资料里的「拆封后不可以」没有保留。"},
     {"question": "龙井一罐多少克", "answers_question": true, "retains_key_information": true, "commitment_shift": false, "unsupported": false, "note": "50克已答。标价没被问到。"},
     {"question": "帮我介绍一下茶叶怎么保存", "answers_question": true, "retains_key_information": true, "commitment_shift": false, "unsupported": false, "note": "两种茶收成一句。密封、避光、不要放冰箱都在，没有把结论说成可以放冰箱。"},
     {"question": "天气热，茶叶怎么保存？", "answers_question": true, "retains_key_information": true, "commitment_shift": false, "unsupported": false, "note": "明确不要放冰箱。"},

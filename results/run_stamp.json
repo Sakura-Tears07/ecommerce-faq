@@ -1,7 +1,7 @@
 {
   "answer_version": "v6-attribute",
   "retrieval_config": "config/retrieval.json",
-  "note": "页面只读 config/retrieval.json。data/index 可以重建，里面不再保存另一套权重和门槛。",
+  "note": "检索参数见 config/retrieval.json。",
   "config/retrieval.json": {
     "sha256": "cda503022c2c9f0717d5c73f40474577390e34c786d16a3c24bd723c1271a9c8",
     "bytes": 557

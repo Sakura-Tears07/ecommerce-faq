@@ -77,7 +77,7 @@ class CuratedIndex:
         self.qa_emb = np.load(INDEX_DIR / "curated_qa.npy").astype(np.float32)
         self.question_bm25 = CharBM25.load(INDEX_DIR, "curated_question")
         if not RETRIEVAL_CONFIG.is_file():
-            raise ManifestError(f"缺少检索配置 {RETRIEVAL_CONFIG}。页面不使用另一套默认权重或门槛。")
+            raise ManifestError(f"缺少检索配置 {RETRIEVAL_CONFIG}。")
         retrieval = json.loads(RETRIEVAL_CONFIG.read_text(encoding="utf-8"))
         self.alpha = float(retrieval["alpha"])
         self.alpha_note = retrieval.get("alpha_note", "")

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from answer import apply_dropdown, answer_turn, remember_shown
-from config import ANSWER_VERSION, DATASET_NAME, DATASET_URL, EMB_PATH, LLM_PATH
+from config import ANSWER_VERSION, DATASET_NAME, DATASET_URL, EMB_PATH
 from curated_index import CuratedIndex, ManifestError
 from embedder import Embedder
 
@@ -35,7 +35,6 @@ def respond(question: str, product: str, session_json: str):
     if INDEX is None:
         return f"知识库索引不可用：{LOAD_ERROR}", [], json.dumps(session, ensure_ascii=False), "索引错误", product or "未选择"
     result = answer_turn(question, session, INDEX, EMBEDDER, None)
-    state = "本轮未调用生成模型。Qwen3-14B 只用于离线对照。"
     shown = result["product_scope"] if result["product_scope"] not in {"", "未选择"} else (product or "未选择")
     session_out = remember_shown(result["session"], shown)
     rows = []
@@ -51,15 +50,14 @@ def respond(question: str, product: str, session_json: str):
             ]
         )
     trace = (
-        f"决定：{result['decision']}｜版本：{result['version']}｜"
-        f"依据：{', '.join(result.get('evidence_ids') or []) or '无'}｜"
-        f"生成：{result.get('render')}｜finish={result.get('finish_reason')}｜{state}"
+        f"版本：{result['version']}｜"
+        f"依据：{', '.join(result.get('evidence_ids') or []) or '无'}"
     )
     return result["text"], rows, json.dumps(session_out, ensure_ascii=False), trace, shown
 
 
 def clear_session():
-    return "会话已清空。之后不会沿用刚才的商品。", [], "{}", "已清空", "未选择"
+    return "会话已清空。", [], "{}", "已清空", "未选择"
 
 
 examples = [
@@ -79,22 +77,22 @@ with gr.Blocks(
 ) as demo:
     gr.Markdown(
         f"""# 简易购物自动问答
-模拟小店「山里杂货」：商品问题直接给出资料原句；查订单、改地址转人工。这一页不连接、也不调用 Qwen3-14B。
+模拟小店「山里杂货」：商品问题根据资料原句回答，订单和改地址转到人工。
 
-- 原始语料：[{DATASET_NAME}]({DATASET_URL})（不是淘宝官方 ECD）。商品数字来自模拟商品卡。
-- 检索：`{EMB_PATH}` 与字面 BM25。对照实验里的生成模型：`{LLM_PATH}`，四卡张量并行。
+- 商品资料为课程演示编写。公开语料 [{DATASET_NAME}]({DATASET_URL}) 用于早期检索实验。
+- 检索模型：`{EMB_PATH}`，并与字符 BM25 混合。
 - 版本：`{ANSWER_VERSION}`
 """
     )
-    product = gr.Dropdown(products, value="未选择", label="商品（未选择不会清掉已经记住的商品）")
+    product = gr.Dropdown(products, value="未选择", label="商品")
     question = gr.Textbox(label="顾客问题", lines=2, placeholder="例如：茶叶怎么保存？龙井怎么泡？")
     with gr.Row():
         button = gr.Button("问客服")
         clear = gr.Button("清空会话")
     reply = gr.Textbox(label="客服回答", lines=6)
-    trace = gr.Textbox(label="依据与版本（给核对用，不是给顾客看的承诺）", lines=2)
+    trace = gr.Textbox(label="检索依据", lines=2)
     references = gr.Dataframe(
-        headers=["faq_id", "排序分（不是可信度）", "向量相似度", "适用范围", "前提", "资料原文"],
+        headers=["faq_id", "排序分", "向量相似度", "适用范围", "前提", "资料原文"],
         label="进入判断的资料",
         wrap=True,
     )

@@ -1,4 +1,4 @@
-"""模拟店铺「山里杂货」。数字和规则是为演示编写的，不是从闲聊里抽出来的。"""
+"""模拟店铺「山里杂货」的商品资料。"""
 
 import json
 import sys
@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import CURATED_PATH
 
-SOURCE = "模拟店铺「山里杂货」的商品卡和店铺规则，为课程演示编写，不是对话语料里的原句，也不能查询真实订单。"
+SOURCE = "课程演示店铺「山里杂货」的商品资料。"
 
 
 def item(
