@@ -1,5 +1,5 @@
 {
-  "task": "模拟小店。证据命中率不是回答正确率。自然问法在 data/eval/natural_v1.json，定稿后不改句子。",
+  "task": "模拟小店。证据命中率不是回答正确率。自然问法保存在 data/eval/natural_questions.json。",
   "alpha": {
     "alpha": 0.6,
     "dev_hit@1": 1.0,
@@ -81,7 +81,7 @@
     "evidence_hit_rate_on_turns_with_gold": 1.0,
     "evidence_hit_denominator": 12,
     "single_turn_with_gold_n": 9,
-    "note": "清单通过率覆盖全部测试记录，包括多轮和切换。证据命中率的分母是其中带标准证据且期望回答的轮次，不是全部 19 条里的一个子集被改名后的正确率。这批问法已经参与过修复，是回归集，不是未见问题的泛化结果。"
+    "note": "清单通过率覆盖全部测试记录，包括多轮和切换。证据命中率只统计其中带标准资料且期望回答的轮次。问法参与过规则调整，结果用于回归验收。"
   },
   "natural_failures": [],
   "regression_found": {
@@ -131,8 +131,7 @@
     "mean_grounded_seconds": 0.486,
     "mean_free_seconds": 0.605,
     "human_review": "results/human_review_controlled.json",
-    "path": "/home/lihaoran/school/Deeplearning/BIG/ecommerce-faq/results/module_comparison_controlled.jsonl",
-    "earlier_prompt_record": "results/module_comparison_controlled_returncue.jsonl",
+    "path": "results/module_comparison_controlled.jsonl",
     "note": "受控复跑不覆盖 module_comparison.jsonl。短语覆盖不是语义正确率。2026-12-17 按统一标准重读：问到的内容 17/17，所问事项的关键信息保留 12/17，承诺强度变化 1/17。见 human_review_controlled.json。"
   },
   "auxiliary_char_f1_trap": {
@@ -142,7 +141,5 @@
     "rouge_l": 0.9474,
     "note": "语义相反，字面重合仍然很高。Char-F1 和 ROUGE-L 只作辅助，不作主指标。"
   },
-  "not_comparable_to_previous": "上一版 102 条改写问法的 Hit@1 不能和这批自然问法画成提升曲线。",
-  "seed": 42,
-  "filename_note": "文件名 metrics_v4.json 早于 v5/v6。以本文件里的 answer 版本说明和 results/run_stamp.json 的源码哈希为准，不要只看文件名。"
+  "seed": 42
 }

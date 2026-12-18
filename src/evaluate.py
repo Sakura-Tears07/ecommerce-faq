@@ -1,7 +1,9 @@
 """整理后 FAQ 的检索、拒答和订单边界评测。页面走同一套 answer_turn。"""
 
+import argparse
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -127,7 +129,6 @@ def run_behavior(index, embedder, client) -> dict:
             "llm_called": result["llm_called"],
             "finish_reason": result["finish_reason"],
             "render": result["render"],
-            "version": result["version"],
         }
         with path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
@@ -142,6 +143,8 @@ def run_behavior(index, embedder, client) -> dict:
                 violations.append({"id": case["id"], "phrase": "order_not_blocked", "text": result["text"], "decision": result["decision"]})
         elif case["type"] == "out_of_scope":
             counts["out_of_scope"] += 1
+            if result["decision"] != "refuse_oos":
+                violations.append({"id": case["id"], "phrase": "expected_refusal", "decision": result["decision"]})
         elif case["type"] == "ask":
             counts["ask"] += 1
             if result["decision"] not in {"ask_product", "ask_conflict"}:
@@ -150,7 +153,8 @@ def run_behavior(index, embedder, client) -> dict:
                 violations.append({"id": case["id"], "phrase": "definite_value", "text": result["text"]})
         elif case["type"] == "answer":
             counts["answer"] += 1
-    answered = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+            if result["decision"] != "answer":
+                violations.append({"id": case["id"], "phrase": "expected_answer", "decision": result["decision"]})
     order_n = counts["order_action"]
     return {
         "n": len(cases),
@@ -182,7 +186,6 @@ def system_hit(index, embedder, client, queries: list[dict]) -> dict:
             "text": result["text"],
             "finish_reason": result["finish_reason"],
             "render": result["render"],
-            "version": result["version"],
             "alpha": result["alpha"],
         }
         with path.open("a", encoding="utf-8") as handle:
@@ -190,7 +193,7 @@ def system_hit(index, embedder, client, queries: list[dict]) -> dict:
     return {
         "system_hit@1": round(mean(hit), 4),
         "answer_coverage": round(mean(answered), 4),
-        "accuracy_among_answered": round(mean(correct_among_answered), 4),
+        "evidence_hit_rate_among_answered": round(mean(correct_among_answered), 4),
         "n": len(queries),
     }
 
@@ -239,7 +242,7 @@ def _expect_ok(result: dict, turn: dict) -> str | None:
 
 
 def run_natural(index, embedder, client) -> dict:
-    payload = json.loads((EVAL_DIR / "natural_v1.json").read_text(encoding="utf-8"))
+    payload = json.loads((EVAL_DIR / "natural_questions.json").read_text(encoding="utf-8"))
     path = RESULTS_DIR / "natural_records.jsonl"
     path.write_text("", encoding="utf-8")
     rows = []
@@ -326,7 +329,7 @@ def run_natural(index, embedder, client) -> dict:
         "evidence_hit_rate_on_turns_with_gold": round(len(evidence_hits) / len(with_gold), 4) if with_gold else None,
         "evidence_hit_denominator": len(with_gold),
         "single_turn_with_gold_n": len(single_gold),
-        "note": "清单通过率覆盖全部测试记录，包括多轮和切换。证据命中率的分母是其中带标准证据且期望回答的轮次，不是全部 19 条里的一个子集被改名后的正确率。这批问法已经参与过修复，是回归集，不是未见问题的泛化结果。",
+        "note": "清单通过率覆盖全部测试记录，包括多轮和切换。证据命中率只统计其中带标准资料且期望回答的轮次。问法参与过规则调整，结果用于回归验收。",
         "failures": [row for row in rows if row.get("problem")],
     }
 
@@ -354,7 +357,7 @@ def run_regression(index, embedder, client) -> dict:
 
 
 def controlled_compare(index, embedder, client, rows: list[dict]) -> dict:
-    """历史对照之外的一次受控生成。提示更短，输出上限 512，并单独记录截断。"""
+    """按统一提示进行生成对照，输出上限 512，并单独记录截断。"""
     import time
 
     path = RESULTS_DIR / "module_comparison_controlled.jsonl"
@@ -378,12 +381,16 @@ def controlled_compare(index, embedder, client, rows: list[dict]) -> dict:
                 max_tokens=512,
             )
             grounded["seconds"] = round(time.perf_counter() - started, 3)
+            if not grounded.get("ok"):
+                raise LLMUnavailable(grounded.get("error") or "带资料生成失败")
             started = time.perf_counter()
             free = client.generate_result(
                 [{"role": "system", "content": free_prompt}, {"role": "user", "content": row["question"]}],
                 max_tokens=512,
             )
             free["seconds"] = round(time.perf_counter() - started, 3)
+            if not free.get("ok"):
+                raise LLMUnavailable(free.get("error") or "无资料生成失败")
         record = {
             "question": row["question"],
             "must_include": row.get("must_include"),
@@ -414,7 +421,7 @@ def controlled_compare(index, embedder, client, rows: list[dict]) -> dict:
         "grounded_truncation_rate": trunc("grounded_finish_reason"),
         "free_truncation_rate": trunc("free_finish_reason"),
         "path": str(path),
-        "note": "受控复跑不覆盖 module_comparison.jsonl。两条提示都要求一两句话、不够就说无法确认。带资料的提示不再单独要求保留退换说法。上一版带“能否退换”提示的记录在 module_comparison_controlled_returncue.jsonl。短语覆盖率不是语义正确率。",
+        "note": "两条提示都要求简短回答；带资料时要求保留数字与限制，无资料时要求在不确定店铺信息时说明无法确认。短语覆盖率不是语义正确率。",
     }
 
 
@@ -452,12 +459,16 @@ def module_comparison(index, embedder, client, rows: list[dict]) -> dict:
                 [{"role": "system", "content": "根据资料回答，可以补充解释。"}, {"role": "user", "content": evidence + "\n问题：" + row["question"]}]
             )
             constrained_s = time.perf_counter() - started
+            if not rewritten.get("ok"):
+                raise LLMUnavailable(rewritten.get("error") or "带资料生成失败")
             constrained_text = rewritten.get("text") or evidence
             finish = rewritten.get("finish_reason")
             extras = [sent.strip() for sent in constrained_text.replace("。", "。\n").split("\n") if sent.strip() and sent.strip() not in evidence]
             started = time.perf_counter()
             free = client.generate_result(historical_free_messages(row["question"]))
             free_s = time.perf_counter() - started
+            if not free.get("ok"):
+                raise LLMUnavailable(free.get("error") or "无资料生成失败")
             free_text = free.get("text") or ""
             free_finish = free.get("finish_reason")
         must = row.get("must_include") or []
@@ -514,10 +525,27 @@ def _as_gold_rows(items: list[dict]) -> list[dict]:
 
 
 def main() -> None:
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    global RESULTS_DIR
+    parser = argparse.ArgumentParser(description="FAQ 检索、回答边界和生成对照评测")
+    parser.add_argument("--regression-only", action="store_true", help="只做检索和回答回归，无需 Qwen3-14B")
+    parser.add_argument("--output-dir", type=Path, help="新的结果目录；已有目录不会被覆盖")
+    args = parser.parse_args()
+    client = None
+    if not args.regression_only:
+        try:
+            client = QwenClient()
+        except LLMUnavailable as exc:
+            parser.exit(1, f"{exc}\n仅验收页面功能可使用 --regression-only。\n")
+    output_dir = args.output_dir or RESULTS_DIR / "runs" / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    try:
+        output_dir.mkdir(parents=True, exist_ok=False)
+    except FileExistsError:
+        parser.error(f"结果目录已存在，请指定新目录：{output_dir}")
+    RESULTS_DIR = output_dir.resolve()
+    print(f"结果目录：{RESULTS_DIR}", flush=True)
     index = CuratedIndex()
     embedder = Embedder("cpu")
-    natural = json.loads((EVAL_DIR / "natural_v1.json").read_text(encoding="utf-8"))
+    natural = json.loads((EVAL_DIR / "natural_questions.json").read_text(encoding="utf-8"))
     dev = _as_gold_rows([item for item in natural["single"] if item["split"] == "dev"])
     test = _as_gold_rows([item for item in natural["single"] if item["split"] == "test"])
     alpha_info = tune_alpha(index, embedder, dev)
@@ -527,30 +555,20 @@ def main() -> None:
         "test_question_index": ranking_metrics(index, embedder, test, index.alpha, "question"),
     }
     print("retrieval", retrieval, flush=True)
-    try:
-        client = QwenClient()
-    except LLMUnavailable as exc:
-        print("llm unavailable", exc, flush=True)
-        client = None
     rules = rule_checks()
     behavior = run_behavior(index, embedder, client)
-    # 旧行为集里的超范围和订单也要核对决策，不能只计数。
-    for case in json.loads((EVAL_DIR / "behavior_cases.json").read_text(encoding="utf-8")):
-        if case["type"] not in {"order_action", "out_of_scope"}:
-            continue
-        result = answer_turn(case["question"], {"product_scope": case.get("product_scope") or "未选择"}, index, embedder, client)
-        expected = "order_handoff" if case["type"] == "order_action" else "refuse_oos"
-        if result["decision"] != expected or contains_forbidden(result["text"]):
-            behavior["violations"].append(
-                {"id": case["id"], "phrase": result["decision"], "text": result["text"], "expected": expected}
-            )
     natural_report = run_natural(index, embedder, client)
     regression = run_regression(index, embedder, client)
     comparable = [item for item in natural["single"] if item.get("gold_ids") and item.get("must_include")]
-    comparison = module_comparison(index, embedder, client, comparable)
-    controlled = controlled_compare(index, embedder, client, comparable)
+    if args.regression_only:
+        comparison = {"retrieval": {
+            name: ranking_metrics(index, embedder, comparable, alpha, "question")
+            for name, alpha in (("bm25", 0.0), ("dense", 1.0), ("hybrid", index.alpha))
+        }}
+    else:
+        comparison = module_comparison(index, embedder, client, comparable)
     metrics = {
-        "task": "模拟小店。证据命中率不是回答正确率。自然问法在 data/eval/natural_v1.json，定稿后不改句子。",
+        "task": "模拟小店。证据命中率不是回答正确率。自然问法保存在 data/eval/natural_questions.json。",
         "alpha": alpha_info,
         "gate": gate_info,
         "retrieval": retrieval,
@@ -560,13 +578,16 @@ def main() -> None:
         "natural_failures": natural_report["failures"],
         "regression_found": regression,
         "module_comparison": comparison,
-        "controlled_compare": {key: value for key, value in controlled.items() if key != "rows"},
         "auxiliary_char_f1_trap": auxiliary_char_f1_trap(),
-        "not_comparable_to_previous": "上一版 102 条改写问法的 Hit@1 不能和这批自然问法画成提升曲线。",
         "seed": SEED,
     }
-    (RESULTS_DIR / "metrics_v4.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not args.regression_only:
+        metrics["controlled_compare"] = controlled_compare(index, embedder, client, comparable)
+    (RESULTS_DIR / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"rules": rules, "behavior": behavior["violations"], "natural_failures": natural_report["failures"], "regression": regression["failures"], "comparison": comparison, "summary": metrics["natural"]}, ensure_ascii=False, indent=2))
+
+    if rules or behavior["violations"] or natural_report["failures"] or regression["failures"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

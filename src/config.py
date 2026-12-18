@@ -20,7 +20,6 @@ MAX_LENGTH = 128
 BATCH_SIZE = 64
 # 进入后续判断的候选条数。
 EVIDENCE_WINDOW = 8
-ANSWER_VERSION = "v6-attribute"
 # 页面回答用模拟小店。检索权重和门槛在 config/retrieval.json，不跟索引文件走。
 CURATED_PATH = ROOT / "data" / "curated" / "shop.json"
 EVAL_DIR = ROOT / "data" / "eval"

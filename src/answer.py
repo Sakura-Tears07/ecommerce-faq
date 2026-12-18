@@ -2,7 +2,7 @@
 
 import re
 
-from config import ANSWER_VERSION, EVIDENCE_WINDOW
+from config import EVIDENCE_WINDOW
 from policy import (
     ABSTAIN_REPLY,
     ASK_PRODUCT_REPLY,
@@ -194,7 +194,6 @@ def answer_turn(question: str, session: dict | None, index, embedder, client, al
     session["last_question"] = question
     kind = classify(question)
     base = {
-        "version": ANSWER_VERSION,
         "question": question,
         "product_scope": product,
         "request_type": kind,
@@ -223,7 +222,7 @@ def answer_turn(question: str, session: dict | None, index, embedder, client, al
         return {
             **base,
             "decision": "ask_attribute",
-            "text": "请说明要问价格、规格、保质期、保存、冲泡还是洗涤。没问到的属性，我不会拿其他资料来答。",
+            "text": "你想了解商品的哪一方面？可以询问价格、规格、保质期、保存、冲泡或洗涤方法。",
         }
     if unknown:
         base["unknown_attrs"] = unknown
@@ -245,7 +244,7 @@ def answer_turn(question: str, session: dict | None, index, embedder, client, al
             "evidence_ids": [hit["faq_id"] for hit in evidence],
             "session": session,
         }
-    prefix = "你这句话说的是别的商品，我改按这个商品回答。\n" if switched else ""
+    prefix = f"关于{product}：\n" if switched else ""
     text = prefix + _fixed(evidence)
     if missing:
         text += "\n" + missing_sentence(missing)

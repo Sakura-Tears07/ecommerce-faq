@@ -1,4 +1,4 @@
-"""带版本校验的小知识库索引。页面回答只用这一份，不用五万条闲聊当事实。"""
+"""带一致性校验的小知识库索引。页面回答只用这一份，不用公开闲聊语料当事实。"""
 
 import hashlib
 import json
@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 import numpy as np
 
 from bm25 import CharBM25
-from config import ANSWER_VERSION, CURATED_PATH, EMB_PATH, INDEX_DIR, MAX_LENGTH, RETRIEVAL_CONFIG, TASK_INSTRUCTION
+from config import CURATED_PATH, EMB_PATH, INDEX_DIR, MAX_LENGTH, RETRIEVAL_CONFIG, TASK_INSTRUCTION
 from hybrid import combine
 from textutil import char_ngrams
 
@@ -138,7 +138,6 @@ class CuratedIndex:
 
 def write_manifest(faqs: list[dict], dim: int) -> None:
     payload = {
-        "answer_version": ANSWER_VERSION,
         "encoding_sha256": encoding_hash(faqs),
         "business_sha256": business_hash(faqs),
         "faq_ids": [item["faq_id"] for item in faqs],

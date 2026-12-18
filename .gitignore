@@ -6,3 +6,5 @@ data/raw/
 data/processed/
 data/index/
 results/*.log
+results/runs/
+docs/report.pdf

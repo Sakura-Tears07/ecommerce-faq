@@ -10,7 +10,6 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from answer import apply_dropdown, answer_turn, remember_shown
-from config import ANSWER_VERSION, DATASET_NAME, DATASET_URL, EMB_PATH
 from curated_index import CuratedIndex, ManifestError
 from embedder import Embedder
 
@@ -49,10 +48,8 @@ def respond(question: str, product: str, session_json: str):
                 hit.get("answer", ""),
             ]
         )
-    trace = (
-        f"版本：{result['version']}｜"
-        f"依据：{', '.join(result.get('evidence_ids') or []) or '无'}"
-    )
+    sources = list(dict.fromkeys(hit.get("product_scope", "店铺") for hit in result.get("evidence") or []))
+    trace = "资料范围：" + "、".join(sources) if sources else "本次没有引用商品资料。"
     return result["text"], rows, json.dumps(session_out, ensure_ascii=False), trace, shown
 
 
@@ -61,27 +58,23 @@ def clear_session():
 
 
 examples = [
-    ["帮我介绍一下茶叶怎么保存"],
-    ["天气热，茶叶怎么保存？"],
     ["龙井怎么泡"],
-    ["保质期多久"],
+    ["茶叶怎么保存"],
+    ["龙井和肉桂分别多少钱"],
+    ["满多少钱包邮"],
+    ["龙井有现货吗"],
     ["我的订单已经退款了吗"],
-    ["请解释一下量子纠缠"],
 ]
 products = ["未选择", "茶叶", "干货", "家居", "明前龙井", "武夷肉桂", "纸皮核桃", "新疆灰枣", "纯棉面巾"]
 
 with gr.Blocks(
-    title="电商客服 FAQ",
-    theme=gr.themes.Soft(),
-    css="textarea, input, label, .prose, .markdown { color: #1a1a1a !important; } textarea { background: #ffffff !important; }",
+    title="山里杂货 · 商品咨询",
 ) as demo:
     gr.Markdown(
-        f"""# 简易购物自动问答
-模拟小店「山里杂货」：商品问题根据资料原句回答，订单和改地址转到人工。
+        """# 山里杂货 · 商品咨询
+询问商品价格、规格、保存和使用方法，也可以了解配送与退货规则。
 
-- 商品资料为课程演示编写。公开语料 [{DATASET_NAME}]({DATASET_URL}) 用于早期检索实验。
-- 检索模型：`{EMB_PATH}`，并与字符 BM25 混合。
-- 版本：`{ANSWER_VERSION}`
+课程演示店铺，商品和规则均为模拟资料。订单查询或修改请联系人工客服。
 """
     )
     product = gr.Dropdown(products, value="未选择", label="商品")
@@ -89,19 +82,22 @@ with gr.Blocks(
     with gr.Row():
         button = gr.Button("问客服")
         clear = gr.Button("清空会话")
-    reply = gr.Textbox(label="客服回答", lines=6)
-    trace = gr.Textbox(label="检索依据", lines=2)
-    references = gr.Dataframe(
-        headers=["faq_id", "排序分", "向量相似度", "适用范围", "前提", "资料原文"],
-        label="进入判断的资料",
-        wrap=True,
-    )
+    reply = gr.Textbox(label="客服回答", lines=5, interactive=False)
+    with gr.Accordion("查看回答依据", open=False):
+        trace = gr.Textbox(label="资料来源", lines=1, interactive=False)
+        references = gr.Dataframe(
+            headers=["资料编号", "排序分", "向量相似度", "适用商品", "适用条件", "资料原文"],
+            label="参考资料",
+            wrap=True,
+            interactive=False,
+        )
+        gr.Markdown("排序分用于比较候选资料，不表示回答正确的概率。")
     state = gr.Textbox(value="{}", visible=False)
     outputs = [reply, references, state, trace, product]
     button.click(respond, inputs=[question, product, state], outputs=outputs)
     question.submit(respond, inputs=[question, product, state], outputs=outputs)
     clear.click(clear_session, outputs=outputs)
-    gr.Examples(examples=examples, inputs=question)
+    gr.Examples(examples=examples, inputs=question, label="试试这些问题")
 
 if __name__ == "__main__":
-    demo.launch(server_name="127.0.0.1", server_port=7860)
+    demo.launch(server_name="127.0.0.1", server_port=7860, theme=gr.themes.Soft(), footer_links=[])

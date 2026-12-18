@@ -1,6 +1,6 @@
 {
   "reviewed_at": "2026-12-17",
-  "reviewer": "2026-12-17 对照已保存的输出逐条阅读。",
+  "reviewer": "项目整理者",
   "method": "对照 module_comparison_controlled.jsonl 中的资料、问题和输出。分别记录是否答到所问、所问事项的关键信息是否保留，以及承诺强度是否变化。问重量时，同一句里附带的价格不算缺失。",
   "source": "results/module_comparison_controlled.jsonl",
   "prompt": {

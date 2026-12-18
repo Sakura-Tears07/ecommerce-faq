@@ -26,7 +26,7 @@ def _rate(rows: list[dict], key: str, value: str) -> str:
 
 
 def main() -> None:
-    metrics = json.loads((RESULTS / "metrics_v4.json").read_text(encoding="utf-8"))
+    metrics = json.loads((RESULTS / "metrics.json").read_text(encoding="utf-8"))
     retrieval = metrics["module_comparison"]["retrieval"]
     summary = metrics["natural"]
     found = metrics.get("regression_found") or {}
@@ -54,27 +54,28 @@ def main() -> None:
     grounded_review = review["grounded_summary"]
     table = [
         ["直接回原句", phrase["direct"], "不适用", f"{_mean(historical, 'direct_seconds')} 秒", "输出资料原句"],
-        ["带资料生成，历史 160 tokens", f"{round(metrics['module_comparison']['answer']['constrained_phrase_rate'] * 17)}/17", _rate(historical, "constrained_finish_reason", "length"), f"{_mean(historical, 'constrained_seconds')} 秒", "未做这次人工审核"],
-        ["带资料生成，受控 512 tokens", phrase["grounded"], _rate(controlled_rows, "grounded_finish_reason", "length"), f"{_mean(controlled_rows, 'grounded_seconds')} 秒", f"问到{grounded_review['answers_the_question']}；要点保留{grounded_review['retains_key_information']}；语气变化{grounded_review['commitment_shift']}"],
-        ["不给资料生成，受控 512 tokens", phrase["free"], _rate(controlled_rows, "free_finish_reason", "length"), f"{_mean(controlled_rows, 'free_seconds')} 秒", "不知道本店价格时说无法确认，是预期"],
+        ["带资料生成，160 tokens", f"{round(metrics['module_comparison']['answer']['constrained_phrase_rate'] * 17)}/17", _rate(historical, "constrained_finish_reason", "length"), f"{_mean(historical, 'constrained_seconds')} 秒", "未做人工复核"],
+        ["不给资料生成，160 tokens", f"{round(metrics['module_comparison']['answer']['free_phrase_rate'] * 17)}/17", _rate(historical, "free_finish_reason", "length"), f"{_mean(historical, 'free_seconds')} 秒", "未做人工复核"],
+        ["带资料生成，受控 512 tokens", phrase["grounded"], _rate(controlled_rows, "grounded_finish_reason", "length"), f"{_mean(controlled_rows, 'grounded_seconds')} 秒", f"答到问题 {grounded_review['answers_the_question']}；要点保留 {grounded_review['retains_key_information']}\n承诺强度变化 {grounded_review['commitment_shift']}"],
+        ["不给资料生成，受控 512 tokens", phrase["free"], _rate(controlled_rows, "free_finish_reason", "length"), f"{_mean(controlled_rows, 'free_seconds')} 秒", "店铺事实缺失时应说明无法确认"],
     ]
     figure, axis = plt.subplots(figsize=(15.2, 3.8))
     axis.axis("off")
     axis.set_title("回答方案对照（17 条问法）", pad=8)
-    shown = axis.table(cellText=table, colLabels=["方案", "短语覆盖", "截断", "平均耗时", "人工查看"], loc="center")
+    shown = axis.table(cellText=table, colLabels=["方案", "短语覆盖", "截断", "平均耗时", "人工检查"], colWidths=[0.25, 0.12, 0.10, 0.13, 0.40], cellLoc="left", loc="center")
     shown.auto_set_font_size(False)
     shown.set_fontsize(9)
-    shown.scale(1, 1.7)
+    shown.scale(1, 2.2)
     figure.tight_layout()
     figure.savefig(RESULTS / "answer_compare.png", dpi=140)
     plt.close(figure)
 
     figure, axis = plt.subplots(figsize=(7.6, 4.2))
-    labels = ["原有回归\n记录", "带标准证据的\n回答轮次", "单轮且有\n标准证据", "后来加入的\n回归例"]
+    labels = ["基础测试\n记录", "带标准证据的\n回答轮次", "单轮且有\n标准证据", "补充的\n回归例"]
     counts = [summary["n_test_records"], summary["evidence_hit_denominator"], summary["single_turn_with_gold_n"], found.get("n", 0)]
     axis.bar(labels, counts, color="#54A24B")
     axis.set_ylabel("条数")
-    axis.set_title("回归检查的条目数量")
+    axis.set_title("回归检查的条目数量（9 条、12 条均包含在 19 条内）")
     for index, value in enumerate(counts):
         axis.text(index, value + 0.3, str(value), ha="center")
     figure.tight_layout()
